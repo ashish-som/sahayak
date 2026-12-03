@@ -1,0 +1,7 @@
+.env
+__pycache__/
+.pytest_cache/
+.venv/
+data/audit_log.csv
+.streamlit/secrets.toml
+PLAN.md
