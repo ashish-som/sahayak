@@ -1,0 +1,59 @@
+from ai_assess import Assessment, Criterion, score_assessment, verify_quote
+
+NARRATIVE = ("I have lived in this area for many years. My father has a heart condition and we spend "
+             "about 4000 a month on his medicines. We are staying with relatives since we could not pay rent.")
+
+
+def make(**ratings):
+    """Assessment with every criterion 'none' unless given as (rating, evidence)."""
+    crits = {c: Criterion(rating="none", evidence="", reason="")
+             for c in ["income_shock", "medical_burden", "caregiving_load", "housing_insecurity"]}
+    for c, (rating, evidence) in ratings.items():
+        crits[c] = Criterion(rating=rating, evidence=evidence, reason="test")
+    return Assessment(**crits)
+
+
+def test_exact_quote_verified():
+    assert verify_quote("We are staying with relatives since we could not pay rent.", NARRATIVE)
+
+
+def test_quote_with_case_and_spacing_differences_verified():
+    assert verify_quote('  "my father has a heart   condition"  ', NARRATIVE)
+
+
+def test_quote_with_small_typo_verified():
+    assert verify_quote("We are staying with relative since we could not pay the rent.", NARRATIVE)
+
+
+def test_made_up_quote_rejected():
+    assert not verify_quote("I lost my job at the garment factory in March.", NARRATIVE)
+
+
+def test_too_short_quote_rejected():
+    assert not verify_quote("my father", NARRATIVE)
+
+
+def test_rating_without_evidence_scores_zero():
+    out = score_assessment(make(medical_burden=("strong", "")), NARRATIVE)
+    assert out["points"]["medical_burden"] == 0
+    assert "EMPTY_EVIDENCE:medical_burden" in out["flags"]
+
+
+def test_unverified_quote_scores_zero():
+    out = score_assessment(make(income_shock=("strong", "I lost my job last month.")), NARRATIVE)
+    assert out["points"]["income_shock"] == 0
+    assert "UNVERIFIED_EVIDENCE:income_shock" in out["flags"]
+
+
+def test_verified_quote_scores_points():
+    quote = "We are staying with relatives since we could not pay rent."
+    out = score_assessment(make(housing_insecurity=("strong", quote)), NARRATIVE)
+    assert out["points"]["housing_insecurity"] == 5
+    assert out["ai_score"] == 5
+
+
+def test_ai_score_never_exceeds_20():
+    q = "My father has a heart condition"
+    out = score_assessment(make(income_shock=("strong", q), medical_burden=("strong", q),
+                                caregiving_load=("strong", q), housing_insecurity=("strong", q)), NARRATIVE)
+    assert out["ai_score"] <= 20
