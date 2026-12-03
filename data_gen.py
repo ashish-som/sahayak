@@ -1,12 +1,12 @@
 """Generate synthetic benefit applications plus the hidden narrative labels used for eval."""
 import random
-from pathlib import Path
 
 import pandas as pd
 
+from config import APPLICATIONS_PATH, DATA_DIR, LABELS_PATH, POLICY
+
 SEED = 42
 N = 500
-DATA_DIR = Path(__file__).parent / "data"
 
 FEMALE_NAMES = ["Lakshmi", "Anitha", "Kavya", "Shobha", "Geetha", "Asha", "Savitha", "Pooja",
                 "Meena", "Rekha", "Fathima", "Mary", "Sunitha", "Roopa"]
@@ -150,7 +150,8 @@ def add_messy_cases(rng: random.Random, rows: list[dict], labels: list[dict]) ->
 
     # employed but claims a strong job loss: should come out as INCONSISTENT_EMPLOYMENT
     candidates = [i for i in pool[13:] if rows[i]["employment_status"] == "employed"
-                  and rows[i]["household_income_annual"] <= 120000 and rows[i]["residency_years"] >= 3]
+                  and rows[i]["household_income_annual"] <= POLICY["max_income"]
+                  and rows[i]["residency_years"] >= POLICY["min_residency_years"]]
     for i in candidates[:10]:
         labels[i]["income_shock"] = "strong"
 
@@ -183,13 +184,13 @@ def generate(seed: int = SEED, n: int = N) -> tuple[pd.DataFrame, pd.DataFrame]:
 def main():
     apps, labels = generate()
     DATA_DIR.mkdir(exist_ok=True)
-    apps.to_csv(DATA_DIR / "applications.csv", index=False)
-    labels.to_csv(DATA_DIR / "labels.csv", index=False)
+    apps.to_csv(APPLICATIONS_PATH, index=False)
+    labels.to_csv(LABELS_PATH, index=False)
 
     income = apps["household_income_annual"]
     invalid = ((apps["age"] < 18) | (income < 0) | (apps["declared_dependents"] > 15)
                | ~apps["employment_status"].isin(["employed", "informal", "unemployed"]))
-    ineligible = (income > 120000) | (apps["residency_years"] < 3)
+    ineligible = (income > POLICY["max_income"]) | (apps["residency_years"] < POLICY["min_residency_years"])
     merged = apps.merge(labels, on="app_id")
     inconsistent = (merged["employment_status"] == "employed") & (merged["income_shock"] == "strong")
 

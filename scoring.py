@@ -4,17 +4,7 @@ from typing import Literal
 import pandas as pd
 from pydantic import BaseModel, Field, ValidationError
 
-POLICY = {
-    "max_income": 120000,
-    "min_residency_years": 3,
-    "min_age": 18,
-    "weights": {"income": 30, "dependents": 20, "employment": 15, "waitlist": 10, "disability": 5},
-    "ai_points": {"none": 0, "moderate": 2.5, "strong": 5},
-    "shortlist_size": 100,
-    "final_size": 50,
-    "close_call_band": 3.0,
-}
-STRUCTURED_MAX = 80
+from config import POLICY, STRUCTURED_MAX
 
 COLUMNS = ["app_id", "name", "age", "gender", "district", "household_income_annual",
            "declared_dependents", "employment_status", "disability", "months_on_waitlist",
