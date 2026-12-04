@@ -77,7 +77,7 @@ def validate(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def check_eligibility(row: dict) -> tuple[bool, list[str]]:
-    """Hard rules. Returns (eligible, reasons) with one plain-English reason per rule."""
+    """Hard rules. Returns (eligible, reasons): the failed rules if ineligible, else every rule passed."""
     income, years, age = row["household_income_annual"], row["residency_years"], row["age"]
     cap, min_years, min_age = POLICY["max_income"], POLICY["min_residency_years"], POLICY["min_age"]
     checks = [
@@ -85,7 +85,8 @@ def check_eligibility(row: dict) -> tuple[bool, list[str]]:
         (years >= min_years, f"residency {years} years {'>=' if years >= min_years else '<'} {min_years}"),
         (age >= min_age, f"age {age} {'>=' if age >= min_age else '<'} {min_age}"),
     ]
-    return all(ok for ok, _ in checks), [reason for _, reason in checks]
+    failed = [reason for ok, reason in checks if not ok]
+    return not failed, failed or [reason for _, reason in checks]
 
 
 def scale_weights(weights: dict) -> dict:
