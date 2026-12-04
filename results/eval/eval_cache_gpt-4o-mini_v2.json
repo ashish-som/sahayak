@@ -1,0 +1,1952 @@
+{
+ "EVAL-0001": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "none",
+   "medical_burden": "strong",
+   "caregiving_load": "none",
+   "housing_insecurity": "moderate"
+  },
+  "evidence": {
+   "income_shock": "",
+   "medical_burden": "\"we spend about 4000 a month on his medicines\"",
+   "caregiving_load": "",
+   "housing_insecurity": "\"Our landlord has said the rent will go up soon.\""
+  },
+  "reasons": {
+   "income_shock": "No mention of job or income loss.",
+   "medical_burden": "Significant ongoing medical costs for father's condition.",
+   "caregiving_load": "No mention of caregiving responsibilities.",
+   "housing_insecurity": "Potential risk of increased housing costs."
+  },
+  "verified": {
+   "income_shock": null,
+   "medical_burden": true,
+   "caregiving_load": null,
+   "housing_insecurity": true
+  },
+  "points": {
+   "income_shock": 0,
+   "medical_burden": 5,
+   "caregiving_load": 0,
+   "housing_insecurity": 2.5
+  },
+  "flags": [],
+  "ai_score": 7.5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "c974ddeb70"
+ },
+ "EVAL-0002": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "strong",
+   "medical_burden": "moderate",
+   "caregiving_load": "none",
+   "housing_insecurity": "strong"
+  },
+  "evidence": {
+   "income_shock": "I was laid off from the construction site and have not found work for six months.",
+   "medical_burden": "We often spend on doctor visits because my child falls sick easily.",
+   "caregiving_load": "",
+   "housing_insecurity": "Our hut was damaged in the floods and we are living in a temporary shelter."
+  },
+  "reasons": {
+   "income_shock": "The applicant has lost their job and has been unemployed for an extended period.",
+   "medical_burden": "There are ongoing medical costs due to the child's frequent illness.",
+   "caregiving_load": "",
+   "housing_insecurity": "The applicant is currently without stable housing due to flood damage."
+  },
+  "verified": {
+   "income_shock": true,
+   "medical_burden": true,
+   "caregiving_load": null,
+   "housing_insecurity": true
+  },
+  "points": {
+   "income_shock": 5,
+   "medical_burden": 2.5,
+   "caregiving_load": 0,
+   "housing_insecurity": 5
+  },
+  "flags": [],
+  "ai_score": 12.5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "678f484e44"
+ },
+ "EVAL-0003": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "moderate",
+   "medical_burden": "strong",
+   "caregiving_load": "moderate",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "I get daily wage work only two or three days a week now.",
+   "medical_burden": "I have diabetes and buy tablets every month.",
+   "caregiving_load": "My father is getting old and I check on him every evening.",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "The applicant has reduced work frequency, indicating income loss.",
+   "medical_burden": "Ongoing medical costs are explicitly mentioned.",
+   "caregiving_load": "The applicant is providing regular care for an elderly family member.",
+   "housing_insecurity": ""
+  },
+  "verified": {
+   "income_shock": true,
+   "medical_burden": true,
+   "caregiving_load": true,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 2.5,
+   "medical_burden": 5,
+   "caregiving_load": 2.5,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 10.0,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "88df21e286"
+ },
+ "EVAL-0004": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "strong",
+   "medical_burden": "moderate",
+   "caregiving_load": "none",
+   "housing_insecurity": "strong"
+  },
+  "evidence": {
+   "income_shock": "I was laid off from the construction site and have not found work for six months.",
+   "medical_burden": "I have diabetes and buy tablets every month.",
+   "caregiving_load": "",
+   "housing_insecurity": "We have received an eviction notice and must leave the house by next month."
+  },
+  "reasons": {
+   "income_shock": "The applicant has lost their job and has been unemployed for an extended period.",
+   "medical_burden": "The applicant has ongoing medical costs related to diabetes.",
+   "caregiving_load": "",
+   "housing_insecurity": "The applicant is facing imminent eviction."
+  },
+  "verified": {
+   "income_shock": true,
+   "medical_burden": true,
+   "caregiving_load": null,
+   "housing_insecurity": true
+  },
+  "points": {
+   "income_shock": 5,
+   "medical_burden": 2.5,
+   "caregiving_load": 0,
+   "housing_insecurity": 5
+  },
+  "flags": [],
+  "ai_score": 12.5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "6952cc6c5f"
+ },
+ "EVAL-0005": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "moderate",
+   "medical_burden": "moderate",
+   "caregiving_load": "strong",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "My working hours were cut last year and I earn less now.",
+   "medical_burden": "My son needs regular check-ups which cost us some money.",
+   "caregiving_load": "I check on him every evening.",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "The applicant has experienced a reduction in income.",
+   "medical_burden": "There are ongoing medical costs for the applicant's son.",
+   "caregiving_load": "The applicant provides regular care for their elderly father.",
+   "housing_insecurity": ""
+  },
+  "verified": {
+   "income_shock": true,
+   "medical_burden": true,
+   "caregiving_load": true,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 2.5,
+   "medical_burden": 2.5,
+   "caregiving_load": 5,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 10.0,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "5f4f13136b"
+ },
+ "EVAL-0006": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "none",
+   "medical_burden": "strong",
+   "caregiving_load": "none",
+   "housing_insecurity": "moderate"
+  },
+  "evidence": {
+   "income_shock": "",
+   "medical_burden": "\"the treatment takes most of what we earn\"",
+   "caregiving_load": "",
+   "housing_insecurity": "\"The roof of our rented house leaks badly during the rains.\""
+  },
+  "reasons": {
+   "income_shock": "",
+   "medical_burden": "Ongoing medical costs due to brother's cancer treatment.",
+   "caregiving_load": "",
+   "housing_insecurity": "Indicates potential risk of housing instability."
+  },
+  "verified": {
+   "income_shock": null,
+   "medical_burden": true,
+   "caregiving_load": null,
+   "housing_insecurity": true
+  },
+  "points": {
+   "income_shock": 0,
+   "medical_burden": 5,
+   "caregiving_load": 0,
+   "housing_insecurity": 2.5
+  },
+  "flags": [],
+  "ai_score": 7.5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "953f7bce9c"
+ },
+ "EVAL-0007": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "strong",
+   "medical_burden": "moderate",
+   "caregiving_load": "none",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "Our small tea stall had to close after the road widening and we lost our only income.",
+   "medical_burden": "My daughter is on dialysis twice a week at the district hospital.",
+   "caregiving_load": "",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "The applicant clearly states a loss of income due to business closure.",
+   "medical_burden": "Ongoing medical costs are implied due to the daughter's dialysis treatment.",
+   "caregiving_load": "",
+   "housing_insecurity": ""
+  },
+  "verified": {
+   "income_shock": true,
+   "medical_burden": true,
+   "caregiving_load": null,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 5,
+   "medical_burden": 2.5,
+   "caregiving_load": 0,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 7.5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "cd228e2c77"
+ },
+ "EVAL-0008": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "none",
+   "medical_burden": "none",
+   "caregiving_load": "moderate",
+   "housing_insecurity": "strong"
+  },
+  "evidence": {
+   "income_shock": "",
+   "medical_burden": "",
+   "caregiving_load": "I check on him every evening.",
+   "housing_insecurity": "Our hut was damaged in the floods and we are living in a temporary shelter."
+  },
+  "reasons": {
+   "income_shock": "No mention of job or income loss.",
+   "medical_burden": "No mention of ongoing medical costs.",
+   "caregiving_load": "Applicant provides care for an elderly family member.",
+   "housing_insecurity": "Clear indication of risk of losing stable housing."
+  },
+  "verified": {
+   "income_shock": null,
+   "medical_burden": null,
+   "caregiving_load": true,
+   "housing_insecurity": true
+  },
+  "points": {
+   "income_shock": 0,
+   "medical_burden": 0,
+   "caregiving_load": 2.5,
+   "housing_insecurity": 5
+  },
+  "flags": [],
+  "ai_score": 7.5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "09b3a7c450"
+ },
+ "EVAL-0009": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "none",
+   "medical_burden": "none",
+   "caregiving_load": "none",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "",
+   "medical_burden": "",
+   "caregiving_load": "",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "No mention of job or income loss.",
+   "medical_burden": "No mention of medical costs.",
+   "caregiving_load": "No mention of caregiving responsibilities.",
+   "housing_insecurity": "No mention of housing stability."
+  },
+  "verified": {
+   "income_shock": null,
+   "medical_burden": null,
+   "caregiving_load": null,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 0,
+   "medical_burden": 0,
+   "caregiving_load": 0,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 0,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "b024cb4585"
+ },
+ "EVAL-0010": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "moderate",
+   "medical_burden": "none",
+   "caregiving_load": "none",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "I get daily wage work only two or three days a week now.",
+   "medical_burden": "",
+   "caregiving_load": "",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "The applicant indicates a reduction in work frequency.",
+   "medical_burden": "",
+   "caregiving_load": "",
+   "housing_insecurity": ""
+  },
+  "verified": {
+   "income_shock": true,
+   "medical_burden": null,
+   "caregiving_load": null,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 2.5,
+   "medical_burden": 0,
+   "caregiving_load": 0,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 2.5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "e71c8048d4"
+ },
+ "EVAL-0011": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "strong",
+   "medical_burden": "strong",
+   "caregiving_load": "strong",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "Our crop failed this season so we earned much less than usual.",
+   "medical_burden": "we spend about 4000 a month on his medicines.",
+   "caregiving_load": "my mother needs help with eating and bathing, which I do every day.",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "The applicant experienced a significant loss of income due to crop failure.",
+   "medical_burden": "There are substantial ongoing medical costs for the father's condition.",
+   "caregiving_load": "The applicant provides daily care for their mother.",
+   "housing_insecurity": ""
+  },
+  "verified": {
+   "income_shock": true,
+   "medical_burden": true,
+   "caregiving_load": true,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 5,
+   "medical_burden": 5,
+   "caregiving_load": 5,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 15,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "0fb275c6e6"
+ },
+ "EVAL-0012": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "strong",
+   "medical_burden": "strong",
+   "caregiving_load": "none",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "I was laid off from the construction site and have not found work for six months.",
+   "medical_burden": "we spend about 4000 a month on his medicines.",
+   "caregiving_load": "",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "The applicant has experienced a significant job loss.",
+   "medical_burden": "There are substantial ongoing medical costs for the applicant's father.",
+   "caregiving_load": "",
+   "housing_insecurity": ""
+  },
+  "verified": {
+   "income_shock": true,
+   "medical_burden": true,
+   "caregiving_load": null,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 5,
+   "medical_burden": 5,
+   "caregiving_load": 0,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 10,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "6c7917ba19"
+ },
+ "EVAL-0013": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "strong",
+   "medical_burden": "strong",
+   "caregiving_load": "strong",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "I was laid off from the construction site and have not found work for six months.",
+   "medical_burden": "I had a surgery last year and still owe the hospital 60000 rupees.",
+   "caregiving_load": "I take care of my bedridden father all day.",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "The applicant has lost their job and is struggling to find new employment.",
+   "medical_burden": "The applicant has significant ongoing medical costs.",
+   "caregiving_load": "The applicant is responsible for the care of a disabled family member.",
+   "housing_insecurity": ""
+  },
+  "verified": {
+   "income_shock": true,
+   "medical_burden": true,
+   "caregiving_load": true,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 5,
+   "medical_burden": 5,
+   "caregiving_load": 5,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 15,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "3f43a87b55"
+ },
+ "EVAL-0014": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "none",
+   "medical_burden": "none",
+   "caregiving_load": "moderate",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "",
+   "medical_burden": "",
+   "caregiving_load": "\"My mother lives with us and needs some help.\"",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "No mention of job or income loss.",
+   "medical_burden": "No mention of ongoing medical costs.",
+   "caregiving_load": "Indicates responsibility for caregiving.",
+   "housing_insecurity": "No mention of housing stability or insecurity."
+  },
+  "verified": {
+   "income_shock": null,
+   "medical_burden": null,
+   "caregiving_load": true,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 0,
+   "medical_burden": 0,
+   "caregiving_load": 2.5,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 2.5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "797d965151"
+ },
+ "EVAL-0015": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "none",
+   "medical_burden": "moderate",
+   "caregiving_load": "none",
+   "housing_insecurity": "moderate"
+  },
+  "evidence": {
+   "income_shock": "",
+   "medical_burden": "\"My son needs regular check-ups which cost us some money.\"",
+   "caregiving_load": "",
+   "housing_insecurity": "\"Our landlord has said the rent will go up soon.\""
+  },
+  "reasons": {
+   "income_shock": "No mention of job or income loss.",
+   "medical_burden": "Ongoing medical costs are indicated.",
+   "caregiving_load": "No mention of caregiving responsibilities.",
+   "housing_insecurity": "Indicates potential risk of housing instability."
+  },
+  "verified": {
+   "income_shock": null,
+   "medical_burden": true,
+   "caregiving_load": null,
+   "housing_insecurity": true
+  },
+  "points": {
+   "income_shock": 0,
+   "medical_burden": 2.5,
+   "caregiving_load": 0,
+   "housing_insecurity": 2.5
+  },
+  "flags": [],
+  "ai_score": 5.0,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "fdfc1c1465"
+ },
+ "EVAL-0016": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "moderate",
+   "medical_burden": "none",
+   "caregiving_load": "none",
+   "housing_insecurity": "moderate"
+  },
+  "evidence": {
+   "income_shock": "My working hours were cut last year and I earn less now.",
+   "medical_burden": "",
+   "caregiving_load": "",
+   "housing_insecurity": "The roof of our rented house leaks badly during the rains."
+  },
+  "reasons": {
+   "income_shock": "The applicant experienced a reduction in income.",
+   "medical_burden": "",
+   "caregiving_load": "",
+   "housing_insecurity": "The applicant is facing issues with their housing condition."
+  },
+  "verified": {
+   "income_shock": true,
+   "medical_burden": null,
+   "caregiving_load": null,
+   "housing_insecurity": true
+  },
+  "points": {
+   "income_shock": 2.5,
+   "medical_burden": 0,
+   "caregiving_load": 0,
+   "housing_insecurity": 2.5
+  },
+  "flags": [],
+  "ai_score": 5.0,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "fac131046b"
+ },
+ "EVAL-0017": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "none",
+   "medical_burden": "moderate",
+   "caregiving_load": "strong",
+   "housing_insecurity": "strong"
+  },
+  "evidence": {
+   "income_shock": "",
+   "medical_burden": "\"We often spend on doctor visits because my child falls sick easily.\"",
+   "caregiving_load": "\"I look after my grandmother who has dementia and cannot be left alone.\"",
+   "housing_insecurity": "\"We have received an eviction notice and must leave the house by next month.\""
+  },
+  "reasons": {
+   "income_shock": "No mention of job or income loss.",
+   "medical_burden": "Ongoing medical costs are indicated.",
+   "caregiving_load": "Significant caregiving responsibilities are stated.",
+   "housing_insecurity": "Clear risk of losing housing is mentioned."
+  },
+  "verified": {
+   "income_shock": null,
+   "medical_burden": true,
+   "caregiving_load": true,
+   "housing_insecurity": true
+  },
+  "points": {
+   "income_shock": 0,
+   "medical_burden": 2.5,
+   "caregiving_load": 5,
+   "housing_insecurity": 5
+  },
+  "flags": [],
+  "ai_score": 12.5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "168c62b0ed"
+ },
+ "EVAL-0018": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "none",
+   "medical_burden": "moderate",
+   "caregiving_load": "none",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "",
+   "medical_burden": "\"My son needs regular check-ups which cost us some money.\"",
+   "caregiving_load": "",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "No mention of job or income loss.",
+   "medical_burden": "Ongoing medical costs are indicated.",
+   "caregiving_load": "No mention of caring for elderly, sick, or disabled family members.",
+   "housing_insecurity": "No mention of housing stability or insecurity."
+  },
+  "verified": {
+   "income_shock": null,
+   "medical_burden": true,
+   "caregiving_load": null,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 0,
+   "medical_burden": 2.5,
+   "caregiving_load": 0,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 2.5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "f0d1d80ed8"
+ },
+ "EVAL-0019": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "strong",
+   "medical_burden": "moderate",
+   "caregiving_load": "none",
+   "housing_insecurity": "moderate"
+  },
+  "evidence": {
+   "income_shock": "Our small tea stall had to close after the road widening and we lost our only income.",
+   "medical_burden": "My son needs regular check-ups which cost us some money.",
+   "caregiving_load": "",
+   "housing_insecurity": "The roof of our rented house leaks badly during the rains."
+  },
+  "reasons": {
+   "income_shock": "The applicant clearly states a loss of income due to business closure.",
+   "medical_burden": "There are ongoing medical costs mentioned for the son.",
+   "caregiving_load": "",
+   "housing_insecurity": "There is a mention of housing issues indicating instability."
+  },
+  "verified": {
+   "income_shock": true,
+   "medical_burden": true,
+   "caregiving_load": null,
+   "housing_insecurity": true
+  },
+  "points": {
+   "income_shock": 5,
+   "medical_burden": 2.5,
+   "caregiving_load": 0,
+   "housing_insecurity": 2.5
+  },
+  "flags": [],
+  "ai_score": 10.0,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "d425ba1b2c"
+ },
+ "EVAL-0020": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "strong",
+   "medical_burden": "strong",
+   "caregiving_load": "none",
+   "housing_insecurity": "moderate"
+  },
+  "evidence": {
+   "income_shock": "I was laid off from the construction site and have not found work for six months.",
+   "medical_burden": "we spend about 4000 a month on his medicines.",
+   "caregiving_load": "",
+   "housing_insecurity": "We share one room with another family to save on rent."
+  },
+  "reasons": {
+   "income_shock": "The applicant has experienced a significant job loss.",
+   "medical_burden": "There are substantial ongoing medical costs for the father's condition.",
+   "caregiving_load": "",
+   "housing_insecurity": "The applicant is living in a shared space to manage housing costs."
+  },
+  "verified": {
+   "income_shock": true,
+   "medical_burden": true,
+   "caregiving_load": null,
+   "housing_insecurity": true
+  },
+  "points": {
+   "income_shock": 5,
+   "medical_burden": 5,
+   "caregiving_load": 0,
+   "housing_insecurity": 2.5
+  },
+  "flags": [],
+  "ai_score": 12.5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "e60d3f99eb"
+ },
+ "EVAL-0021": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "none",
+   "medical_burden": "none",
+   "caregiving_load": "none",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "",
+   "medical_burden": "",
+   "caregiving_load": "",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "No mention of job or income loss.",
+   "medical_burden": "No mention of medical costs.",
+   "caregiving_load": "No mention of caregiving responsibilities.",
+   "housing_insecurity": "No mention of housing stability."
+  },
+  "verified": {
+   "income_shock": null,
+   "medical_burden": null,
+   "caregiving_load": null,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 0,
+   "medical_burden": 0,
+   "caregiving_load": 0,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 0,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "0145e58026"
+ },
+ "EVAL-0022": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "strong",
+   "medical_burden": "none",
+   "caregiving_load": "moderate",
+   "housing_insecurity": "strong"
+  },
+  "evidence": {
+   "income_shock": "My working hours were cut last year and I earn less now.",
+   "medical_burden": "",
+   "caregiving_load": "My children help at home after school.",
+   "housing_insecurity": "We are four months behind on rent and the owner wants us out."
+  },
+  "reasons": {
+   "income_shock": "The applicant explicitly states a reduction in income.",
+   "medical_burden": "",
+   "caregiving_load": "The applicant mentions children assisting at home, indicating some caregiving responsibilities.",
+   "housing_insecurity": "The applicant clearly states they are at risk of losing their housing."
+  },
+  "verified": {
+   "income_shock": true,
+   "medical_burden": null,
+   "caregiving_load": true,
+   "housing_insecurity": true
+  },
+  "points": {
+   "income_shock": 5,
+   "medical_burden": 0,
+   "caregiving_load": 2.5,
+   "housing_insecurity": 5
+  },
+  "flags": [],
+  "ai_score": 12.5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "4e84f3752a"
+ },
+ "EVAL-0023": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "none",
+   "medical_burden": "moderate",
+   "caregiving_load": "none",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "",
+   "medical_burden": "\"We often spend on doctor visits because my child falls sick easily.\"",
+   "caregiving_load": "",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "No mention of job or income loss.",
+   "medical_burden": "Indicates ongoing medical costs due to child's health.",
+   "caregiving_load": "No mention of caring for elderly, sick, or disabled family members.",
+   "housing_insecurity": "No mention of housing stability or risk of losing housing."
+  },
+  "verified": {
+   "income_shock": null,
+   "medical_burden": true,
+   "caregiving_load": null,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 0,
+   "medical_burden": 2.5,
+   "caregiving_load": 0,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 2.5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "b192ce6191"
+ },
+ "EVAL-0024": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "none",
+   "medical_burden": "none",
+   "caregiving_load": "moderate",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "",
+   "medical_burden": "",
+   "caregiving_load": "\"My mother lives with us and needs some help.\"",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "No mention of job or income loss.",
+   "medical_burden": "No ongoing medical costs mentioned.",
+   "caregiving_load": "Indicates caregiving responsibilities for the applicant's mother.",
+   "housing_insecurity": "No mention of housing stability or insecurity."
+  },
+  "verified": {
+   "income_shock": null,
+   "medical_burden": null,
+   "caregiving_load": true,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 0,
+   "medical_burden": 0,
+   "caregiving_load": 2.5,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 2.5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "94dd7402f1"
+ },
+ "EVAL-0025": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "none",
+   "medical_burden": "none",
+   "caregiving_load": "none",
+   "housing_insecurity": "moderate"
+  },
+  "evidence": {
+   "income_shock": "",
+   "medical_burden": "",
+   "caregiving_load": "",
+   "housing_insecurity": "\"Our landlord has said the rent will go up soon.\""
+  },
+  "reasons": {
+   "income_shock": "No mention of job or income loss.",
+   "medical_burden": "No mention of ongoing medical costs.",
+   "caregiving_load": "No mention of caregiving responsibilities.",
+   "housing_insecurity": "Indicates potential risk of housing instability."
+  },
+  "verified": {
+   "income_shock": null,
+   "medical_burden": null,
+   "caregiving_load": null,
+   "housing_insecurity": true
+  },
+  "points": {
+   "income_shock": 0,
+   "medical_burden": 0,
+   "caregiving_load": 0,
+   "housing_insecurity": 2.5
+  },
+  "flags": [],
+  "ai_score": 2.5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "490402af20"
+ },
+ "EVAL-0026": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "none",
+   "medical_burden": "none",
+   "caregiving_load": "none",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "",
+   "medical_burden": "",
+   "caregiving_load": "",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "No mention of job or income loss.",
+   "medical_burden": "No mention of medical costs.",
+   "caregiving_load": "No mention of caregiving responsibilities.",
+   "housing_insecurity": "No mention of housing stability."
+  },
+  "verified": {
+   "income_shock": null,
+   "medical_burden": null,
+   "caregiving_load": null,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 0,
+   "medical_burden": 0,
+   "caregiving_load": 0,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 0,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "f5679436fb"
+ },
+ "EVAL-0027": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "moderate",
+   "medical_burden": "strong",
+   "caregiving_load": "moderate",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "My working hours were cut last year and I earn less now.",
+   "medical_burden": "we spend about 4000 a month on his medicines.",
+   "caregiving_load": "I help her with daily tasks.",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "The applicant experienced a reduction in income.",
+   "medical_burden": "Significant ongoing medical costs are mentioned.",
+   "caregiving_load": "The applicant provides care for a family member with a disability.",
+   "housing_insecurity": ""
+  },
+  "verified": {
+   "income_shock": true,
+   "medical_burden": true,
+   "caregiving_load": true,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 2.5,
+   "medical_burden": 5,
+   "caregiving_load": 2.5,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 10.0,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "f5021135e3"
+ },
+ "EVAL-0028": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "none",
+   "medical_burden": "none",
+   "caregiving_load": "none",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "",
+   "medical_burden": "",
+   "caregiving_load": "",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "No mention of job or income loss.",
+   "medical_burden": "No mention of medical costs.",
+   "caregiving_load": "No mention of caregiving responsibilities.",
+   "housing_insecurity": "No mention of housing stability."
+  },
+  "verified": {
+   "income_shock": null,
+   "medical_burden": null,
+   "caregiving_load": null,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 0,
+   "medical_burden": 0,
+   "caregiving_load": 0,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 0,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "ff1245e744"
+ },
+ "EVAL-0029": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "moderate",
+   "medical_burden": "none",
+   "caregiving_load": "strong",
+   "housing_insecurity": "strong"
+  },
+  "evidence": {
+   "income_shock": "My salary was reduced when the company changed owners.",
+   "medical_burden": "",
+   "caregiving_load": "I take care of my bedridden father all day.",
+   "housing_insecurity": "We have received an eviction notice and must leave the house by next month."
+  },
+  "reasons": {
+   "income_shock": "The applicant experienced a reduction in income.",
+   "medical_burden": "",
+   "caregiving_load": "The applicant provides full-time care for a bedridden family member.",
+   "housing_insecurity": "The applicant is at risk of losing their housing."
+  },
+  "verified": {
+   "income_shock": true,
+   "medical_burden": null,
+   "caregiving_load": true,
+   "housing_insecurity": true
+  },
+  "points": {
+   "income_shock": 2.5,
+   "medical_burden": 0,
+   "caregiving_load": 5,
+   "housing_insecurity": 5
+  },
+  "flags": [],
+  "ai_score": 12.5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "6a58828517"
+ },
+ "EVAL-0030": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "moderate",
+   "medical_burden": "strong",
+   "caregiving_load": "strong",
+   "housing_insecurity": "moderate"
+  },
+  "evidence": {
+   "income_shock": "My salary was reduced when the company changed owners.",
+   "medical_burden": "My daughter is on dialysis twice a week at the district hospital.",
+   "caregiving_load": "My son has cerebral palsy and needs someone with him at all times.",
+   "housing_insecurity": "Our landlord has said the rent will go up soon."
+  },
+  "reasons": {
+   "income_shock": "The applicant experienced a reduction in salary.",
+   "medical_burden": "Ongoing medical costs are indicated by the daughter's dialysis treatment.",
+   "caregiving_load": "The applicant is responsible for caregiving due to the son's condition.",
+   "housing_insecurity": "There is a risk of increased housing costs."
+  },
+  "verified": {
+   "income_shock": true,
+   "medical_burden": true,
+   "caregiving_load": true,
+   "housing_insecurity": true
+  },
+  "points": {
+   "income_shock": 2.5,
+   "medical_burden": 5,
+   "caregiving_load": 5,
+   "housing_insecurity": 2.5
+  },
+  "flags": [],
+  "ai_score": 15.0,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "32534f6ce6"
+ },
+ "EVAL-0031": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "moderate",
+   "medical_burden": "none",
+   "caregiving_load": "none",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "I get daily wage work only two or three days a week now.",
+   "medical_burden": "",
+   "caregiving_load": "",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "The applicant indicates a reduction in work frequency.",
+   "medical_burden": "",
+   "caregiving_load": "",
+   "housing_insecurity": ""
+  },
+  "verified": {
+   "income_shock": true,
+   "medical_burden": null,
+   "caregiving_load": null,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 2.5,
+   "medical_burden": 0,
+   "caregiving_load": 0,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 2.5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "f959f38a8e"
+ },
+ "EVAL-0032": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "strong",
+   "medical_burden": "none",
+   "caregiving_load": "strong",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "Our crop failed this season so we earned much less than usual.",
+   "medical_burden": "",
+   "caregiving_load": "I take care of my bedridden father all day.",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "The applicant explicitly states a significant loss of income due to crop failure.",
+   "medical_burden": "",
+   "caregiving_load": "The applicant clearly mentions providing full-time care for a bedridden family member.",
+   "housing_insecurity": ""
+  },
+  "verified": {
+   "income_shock": true,
+   "medical_burden": null,
+   "caregiving_load": true,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 5,
+   "medical_burden": 0,
+   "caregiving_load": 5,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 10,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "0dab2c2741"
+ },
+ "EVAL-0033": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "none",
+   "medical_burden": "none",
+   "caregiving_load": "moderate",
+   "housing_insecurity": "strong"
+  },
+  "evidence": {
+   "income_shock": "",
+   "medical_burden": "",
+   "caregiving_load": "\"I check on him every evening.\"",
+   "housing_insecurity": "\"The roof of our rented house leaks badly during the rains.\""
+  },
+  "reasons": {
+   "income_shock": "No mention of job or income loss.",
+   "medical_burden": "No mention of ongoing medical costs.",
+   "caregiving_load": "Applicant provides regular care for an elderly family member.",
+   "housing_insecurity": "Indicates a significant risk related to housing conditions."
+  },
+  "verified": {
+   "income_shock": null,
+   "medical_burden": null,
+   "caregiving_load": true,
+   "housing_insecurity": true
+  },
+  "points": {
+   "income_shock": 0,
+   "medical_burden": 0,
+   "caregiving_load": 2.5,
+   "housing_insecurity": 5
+  },
+  "flags": [],
+  "ai_score": 7.5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "2da7879846"
+ },
+ "EVAL-0034": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "strong",
+   "medical_burden": "moderate",
+   "caregiving_load": "strong",
+   "housing_insecurity": "strong"
+  },
+  "evidence": {
+   "income_shock": "We are staying with relatives since we could not pay rent.",
+   "medical_burden": "I have diabetes and buy tablets every month.",
+   "caregiving_load": "I take care of my bedridden father all day.",
+   "housing_insecurity": "We are staying with relatives since we could not pay rent."
+  },
+  "reasons": {
+   "income_shock": "The applicant indicates an inability to pay rent.",
+   "medical_burden": "The applicant has ongoing medical costs for diabetes.",
+   "caregiving_load": "The applicant provides full-time care for a bedridden family member.",
+   "housing_insecurity": "The applicant is at risk of losing stable housing."
+  },
+  "verified": {
+   "income_shock": true,
+   "medical_burden": true,
+   "caregiving_load": true,
+   "housing_insecurity": true
+  },
+  "points": {
+   "income_shock": 5,
+   "medical_burden": 2.5,
+   "caregiving_load": 5,
+   "housing_insecurity": 5
+  },
+  "flags": [],
+  "ai_score": 17.5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "965b4fbc61"
+ },
+ "EVAL-0035": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "none",
+   "medical_burden": "strong",
+   "caregiving_load": "none",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "",
+   "medical_burden": "\"the treatment takes most of what we earn\"",
+   "caregiving_load": "",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "No mention of job or income loss.",
+   "medical_burden": "Ongoing medical costs due to brother's cancer treatment.",
+   "caregiving_load": "No mention of caregiving responsibilities.",
+   "housing_insecurity": "No mention of housing stability or insecurity."
+  },
+  "verified": {
+   "income_shock": null,
+   "medical_burden": true,
+   "caregiving_load": null,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 0,
+   "medical_burden": 5,
+   "caregiving_load": 0,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "69a3d54726"
+ },
+ "EVAL-0036": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "none",
+   "medical_burden": "strong",
+   "caregiving_load": "none",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "",
+   "medical_burden": "\"I had a surgery last year and still owe the hospital 60000 rupees.\"",
+   "caregiving_load": "",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "No mention of job or income loss.",
+   "medical_burden": "Significant ongoing medical costs are stated.",
+   "caregiving_load": "No mention of caregiving responsibilities.",
+   "housing_insecurity": "No mention of housing stability or insecurity."
+  },
+  "verified": {
+   "income_shock": null,
+   "medical_burden": true,
+   "caregiving_load": null,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 0,
+   "medical_burden": 5,
+   "caregiving_load": 0,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "eda1174b3a"
+ },
+ "EVAL-0037": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "none",
+   "medical_burden": "strong",
+   "caregiving_load": "none",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "",
+   "medical_burden": "\"we spend about 4000 a month on his medicines\"",
+   "caregiving_load": "",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "No mention of job or income loss.",
+   "medical_burden": "Significant ongoing medical costs are stated.",
+   "caregiving_load": "No mention of caregiving responsibilities.",
+   "housing_insecurity": "No mention of housing stability or insecurity."
+  },
+  "verified": {
+   "income_shock": null,
+   "medical_burden": true,
+   "caregiving_load": null,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 0,
+   "medical_burden": 5,
+   "caregiving_load": 0,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "cf449381bf"
+ },
+ "EVAL-0038": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "moderate",
+   "medical_burden": "none",
+   "caregiving_load": "moderate",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "My working hours were cut last year and I earn less now.",
+   "medical_burden": "",
+   "caregiving_load": "My mother lives with us and needs some help.",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "The applicant experienced a reduction in income.",
+   "medical_burden": "",
+   "caregiving_load": "The applicant is providing care for an elderly family member.",
+   "housing_insecurity": ""
+  },
+  "verified": {
+   "income_shock": true,
+   "medical_burden": null,
+   "caregiving_load": true,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 2.5,
+   "medical_burden": 0,
+   "caregiving_load": 2.5,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 5.0,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "7b30000d23"
+ },
+ "EVAL-0039": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "none",
+   "medical_burden": "moderate",
+   "caregiving_load": "none",
+   "housing_insecurity": "moderate"
+  },
+  "evidence": {
+   "income_shock": "",
+   "medical_burden": "\"I have diabetes and buy tablets every month.\"",
+   "caregiving_load": "",
+   "housing_insecurity": "\"The roof of our rented house leaks badly during the rains.\""
+  },
+  "reasons": {
+   "income_shock": "No mention of job or income loss.",
+   "medical_burden": "Ongoing medical costs are indicated.",
+   "caregiving_load": "No mention of caregiving responsibilities.",
+   "housing_insecurity": "Indicates potential housing instability."
+  },
+  "verified": {
+   "income_shock": null,
+   "medical_burden": true,
+   "caregiving_load": null,
+   "housing_insecurity": true
+  },
+  "points": {
+   "income_shock": 0,
+   "medical_burden": 2.5,
+   "caregiving_load": 0,
+   "housing_insecurity": 2.5
+  },
+  "flags": [],
+  "ai_score": 5.0,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "03d4c7a91a"
+ },
+ "EVAL-0040": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "none",
+   "medical_burden": "none",
+   "caregiving_load": "moderate",
+   "housing_insecurity": "strong"
+  },
+  "evidence": {
+   "income_shock": "",
+   "medical_burden": "",
+   "caregiving_load": "\"I check on him every evening.\"",
+   "housing_insecurity": "\"We have received an eviction notice and must leave the house by next month.\""
+  },
+  "reasons": {
+   "income_shock": "No mention of job or income loss.",
+   "medical_burden": "No ongoing medical costs mentioned.",
+   "caregiving_load": "Indicates regular caregiving for an elderly family member.",
+   "housing_insecurity": "Clear risk of losing housing."
+  },
+  "verified": {
+   "income_shock": null,
+   "medical_burden": null,
+   "caregiving_load": true,
+   "housing_insecurity": true
+  },
+  "points": {
+   "income_shock": 0,
+   "medical_burden": 0,
+   "caregiving_load": 2.5,
+   "housing_insecurity": 5
+  },
+  "flags": [],
+  "ai_score": 7.5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "41b67602cb"
+ },
+ "EVAL-0041": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "moderate",
+   "medical_burden": "none",
+   "caregiving_load": "strong",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "My salary was reduced when the company changed owners.",
+   "medical_burden": "",
+   "caregiving_load": "I look after my grandmother who has dementia and cannot be left alone.",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "The applicant experienced a reduction in income.",
+   "medical_burden": "",
+   "caregiving_load": "The applicant is a primary caregiver for a family member with dementia.",
+   "housing_insecurity": ""
+  },
+  "verified": {
+   "income_shock": true,
+   "medical_burden": null,
+   "caregiving_load": true,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 2.5,
+   "medical_burden": 0,
+   "caregiving_load": 5,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 7.5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "0f082e2512"
+ },
+ "EVAL-0042": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "moderate",
+   "medical_burden": "none",
+   "caregiving_load": "none",
+   "housing_insecurity": "strong"
+  },
+  "evidence": {
+   "income_shock": "I get daily wage work only two or three days a week now.",
+   "medical_burden": "",
+   "caregiving_load": "",
+   "housing_insecurity": "We are four months behind on rent and the owner wants us out."
+  },
+  "reasons": {
+   "income_shock": "The applicant indicates reduced work frequency.",
+   "medical_burden": "",
+   "caregiving_load": "",
+   "housing_insecurity": "The applicant is at risk of losing housing."
+  },
+  "verified": {
+   "income_shock": true,
+   "medical_burden": null,
+   "caregiving_load": null,
+   "housing_insecurity": true
+  },
+  "points": {
+   "income_shock": 2.5,
+   "medical_burden": 0,
+   "caregiving_load": 0,
+   "housing_insecurity": 5
+  },
+  "flags": [],
+  "ai_score": 7.5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "a9d7c7cd30"
+ },
+ "EVAL-0043": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "none",
+   "medical_burden": "moderate",
+   "caregiving_load": "none",
+   "housing_insecurity": "strong"
+  },
+  "evidence": {
+   "income_shock": "",
+   "medical_burden": "\"We often spend on doctor visits because my child falls sick easily.\"",
+   "caregiving_load": "",
+   "housing_insecurity": "\"We have received an eviction notice and must leave the house by next month.\""
+  },
+  "reasons": {
+   "income_shock": "No mention of job or income loss.",
+   "medical_burden": "Ongoing medical costs are indicated.",
+   "caregiving_load": "No mention of caregiving responsibilities.",
+   "housing_insecurity": "Clear risk of losing housing is stated."
+  },
+  "verified": {
+   "income_shock": null,
+   "medical_burden": true,
+   "caregiving_load": null,
+   "housing_insecurity": true
+  },
+  "points": {
+   "income_shock": 0,
+   "medical_burden": 2.5,
+   "caregiving_load": 0,
+   "housing_insecurity": 5
+  },
+  "flags": [],
+  "ai_score": 7.5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "92a91ee97e"
+ },
+ "EVAL-0044": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "none",
+   "medical_burden": "strong",
+   "caregiving_load": "moderate",
+   "housing_insecurity": "moderate"
+  },
+  "evidence": {
+   "income_shock": "",
+   "medical_burden": "\"My brother has cancer and the treatment takes most of what we earn.\"",
+   "caregiving_load": "\"My children help at home after school.\"",
+   "housing_insecurity": "\"Our landlord has said the rent will go up soon.\""
+  },
+  "reasons": {
+   "income_shock": "No mention of job or income loss.",
+   "medical_burden": "Significant ongoing medical costs due to brother's cancer treatment.",
+   "caregiving_load": "Children are assisting with household responsibilities.",
+   "housing_insecurity": "Potential risk of housing instability due to impending rent increase."
+  },
+  "verified": {
+   "income_shock": null,
+   "medical_burden": true,
+   "caregiving_load": true,
+   "housing_insecurity": true
+  },
+  "points": {
+   "income_shock": 0,
+   "medical_burden": 5,
+   "caregiving_load": 2.5,
+   "housing_insecurity": 2.5
+  },
+  "flags": [],
+  "ai_score": 10.0,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "9cbea557f5"
+ },
+ "EVAL-0045": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "strong",
+   "medical_burden": "none",
+   "caregiving_load": "none",
+   "housing_insecurity": "moderate"
+  },
+  "evidence": {
+   "income_shock": "Our crop failed this season so we earned much less than usual.",
+   "medical_burden": "",
+   "caregiving_load": "",
+   "housing_insecurity": "The roof of our rented house leaks badly during the rains."
+  },
+  "reasons": {
+   "income_shock": "The applicant explicitly states a loss of income due to crop failure.",
+   "medical_burden": "",
+   "caregiving_load": "",
+   "housing_insecurity": "The applicant indicates a problem with housing stability due to a leaking roof."
+  },
+  "verified": {
+   "income_shock": true,
+   "medical_burden": null,
+   "caregiving_load": null,
+   "housing_insecurity": true
+  },
+  "points": {
+   "income_shock": 5,
+   "medical_burden": 0,
+   "caregiving_load": 0,
+   "housing_insecurity": 2.5
+  },
+  "flags": [],
+  "ai_score": 7.5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "0c84c1ab24"
+ },
+ "EVAL-0046": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "none",
+   "medical_burden": "none",
+   "caregiving_load": "strong",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "",
+   "medical_burden": "",
+   "caregiving_load": "I take care of my bedridden father all day.",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "No mention of job or income loss.",
+   "medical_burden": "No mention of ongoing medical costs.",
+   "caregiving_load": "Clearly states responsibility for caregiving.",
+   "housing_insecurity": "No mention of housing situation."
+  },
+  "verified": {
+   "income_shock": null,
+   "medical_burden": null,
+   "caregiving_load": true,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 0,
+   "medical_burden": 0,
+   "caregiving_load": 5,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "1db108d5c0"
+ },
+ "EVAL-0047": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "none",
+   "medical_burden": "none",
+   "caregiving_load": "moderate",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "",
+   "medical_burden": "",
+   "caregiving_load": "\"My mother lives with us and needs some help.\"",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "No mention of job or income loss.",
+   "medical_burden": "No mention of ongoing medical costs.",
+   "caregiving_load": "Indicates a caregiving responsibility for the applicant's mother.",
+   "housing_insecurity": "No mention of housing stability or insecurity."
+  },
+  "verified": {
+   "income_shock": null,
+   "medical_burden": null,
+   "caregiving_load": true,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 0,
+   "medical_burden": 0,
+   "caregiving_load": 2.5,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 2.5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "8eb3d19ee7"
+ },
+ "EVAL-0048": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "strong",
+   "medical_burden": "none",
+   "caregiving_load": "strong",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "Our crop failed this season so we earned much less than usual.",
+   "medical_burden": "",
+   "caregiving_load": "I help her with daily tasks.",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "The applicant experienced a significant loss of income due to crop failure.",
+   "medical_burden": "",
+   "caregiving_load": "The applicant provides care for a sibling with a mild disability.",
+   "housing_insecurity": ""
+  },
+  "verified": {
+   "income_shock": true,
+   "medical_burden": null,
+   "caregiving_load": true,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 5,
+   "medical_burden": 0,
+   "caregiving_load": 5,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 10,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "cf0a00edde"
+ },
+ "EVAL-0049": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "strong",
+   "medical_burden": "none",
+   "caregiving_load": "none",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "The shop where I worked for eight years shut down and I have had no income since.",
+   "medical_burden": "",
+   "caregiving_load": "",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "The applicant clearly states a recent job loss and lack of income.",
+   "medical_burden": "",
+   "caregiving_load": "",
+   "housing_insecurity": ""
+  },
+  "verified": {
+   "income_shock": true,
+   "medical_burden": null,
+   "caregiving_load": null,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 5,
+   "medical_burden": 0,
+   "caregiving_load": 0,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "25f016c4fc"
+ },
+ "EVAL-0050": {
+  "status": "OK",
+  "ratings": {
+   "income_shock": "strong",
+   "medical_burden": "none",
+   "caregiving_load": "none",
+   "housing_insecurity": "none"
+  },
+  "evidence": {
+   "income_shock": "I lost my job at the garment factory in March when it closed.",
+   "medical_burden": "",
+   "caregiving_load": "",
+   "housing_insecurity": ""
+  },
+  "reasons": {
+   "income_shock": "The applicant clearly states a recent job loss.",
+   "medical_burden": "",
+   "caregiving_load": "",
+   "housing_insecurity": ""
+  },
+  "verified": {
+   "income_shock": true,
+   "medical_burden": null,
+   "caregiving_load": null,
+   "housing_insecurity": null
+  },
+  "points": {
+   "income_shock": 5,
+   "medical_burden": 0,
+   "caregiving_load": 0,
+   "housing_insecurity": 0
+  },
+  "flags": [],
+  "ai_score": 5,
+  "masked": 0,
+  "prompt_version": "v2",
+  "model": "gpt-4o-mini",
+  "narrative_hash": "a4c2acf94f"
+ }
+}
