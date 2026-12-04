@@ -22,8 +22,24 @@ def test_quote_with_case_and_spacing_differences_verified():
     assert verify_quote('  "my father has a heart   condition"  ', NARRATIVE)
 
 
-def test_quote_with_small_typo_verified():
-    assert verify_quote("We are staying with relative since we could not pay the rent.", NARRATIVE)
+def test_quote_with_different_punctuation_verified():
+    narrative = "Since the flood, we owe 60,000 rupees and can't pay the single-parent school fees."
+    assert verify_quote("we owe 60000 rupees and cant pay the single parent school fees", narrative)
+
+
+def test_quote_with_one_changed_word_rejected():
+    # the model added "I" to words from the middle of a sentence: not the applicant's exact words
+    narrative = "He had surgery last year and still owe the hospital 60000 rupees."
+    assert verify_quote("still owe the hospital 60000 rupees", narrative)
+    assert not verify_quote("I still owe the hospital 60000 rupees.", narrative)
+
+
+def test_quote_with_reversed_meaning_rejected():
+    assert not verify_quote("We are staying with relatives since we could pay rent.", NARRATIVE)
+
+
+def test_quote_must_match_whole_words():
+    assert not verify_quote("my father has a heart condition and we sp", NARRATIVE)
 
 
 def test_made_up_quote_rejected():

@@ -1,6 +1,5 @@
 """Get the LLM's rating of the hardship narrative, then check it before any of it counts."""
 import argparse
-import difflib
 import hashlib
 import json
 import re
@@ -57,21 +56,21 @@ def mask_pii(text: str, name: str = "") -> tuple[str, int]:
 
 
 def normalise(text: str) -> str:
-    text = re.sub(r"\s+", " ", text.lower()).strip()
-    return text.strip(" \"'.,;:!?“”‘’")
+    """Lowercase, no punctuation, single spaces: "60,000" matches "60000" and "don't" matches "dont"."""
+    text = re.sub(r"[-–—/]", " ", text.lower())  # "single-parent" and "single parent" are the same words
+    text = re.sub(r"[^\w\s]", "", text)
+    return " ".join(text.split())
 
 
 def verify_quote(quote: str, narrative: str) -> bool:
-    """True if the quote really appears in the narrative."""
+    """True if the quote's exact words appear in the narrative, ignoring case and punctuation."""
     q = normalise(quote)
     # a two-word "quote" like "my father" matches almost anything, so it proves nothing
     if len(q.split()) < 3:
         return False
-    if q in normalise(narrative):
-        return True
-    # models sometimes fix a typo or drop a word while quoting; allow that against a single sentence
-    sentences = re.split(r"(?<=[.!?])\s+", narrative)
-    return any(difflib.SequenceMatcher(None, q, normalise(s)).ratio() >= 0.9 for s in sentences)
+    # exact words, no fuzzy match: "I can pay rent" is 90% similar to "I cannot pay rent".
+    # Spaces around both so a quote ending in "rent" cannot match inside "parent".
+    return f" {q} " in f" {normalise(narrative)} "
 
 
 def score_assessment(a: Assessment, narrative: str) -> dict:
@@ -116,6 +115,22 @@ def assess_one(app_id: str, narrative: str, name: str = "") -> dict:
                 "ai_score": 0, "flags": [], "masked": n_masked, **meta}
     # quotes are checked against the same masked text the model saw
     return {"status": "OK", **score_assessment(a, masked), "masked": n_masked, **meta}
+
+
+def recheck(cache: dict, df: pd.DataFrame) -> int:
+    """Re-verify saved quotes with the current checker and recompute points. No API calls.
+    Returns how many quote results changed."""
+    changed = 0
+    for r in df.drop_duplicates("app_id").to_dict("records"):
+        entry = cache.get(r["app_id"])
+        if not entry or entry["status"] != "OK" or entry["narrative_hash"] != narrative_hash(r["narrative"]):
+            continue
+        saved = Assessment.model_validate({c: {"rating": entry["ratings"][c], "evidence": entry["evidence"][c],
+                                               "reason": entry["reasons"][c]} for c in CRITERIA})
+        new = score_assessment(saved, mask_pii(r["narrative"], r["name"])[0])
+        changed += sum(new["verified"][c] != entry["verified"][c] for c in CRITERIA)
+        entry.update(new)
+    return changed
 
 
 def is_fresh(entry: dict | None, narrative: str) -> bool:
@@ -179,9 +194,17 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--csv", default=APPLICATIONS_PATH)
     parser.add_argument("--limit", type=int, help="only assess this many (handy for a quick live test)")
+    parser.add_argument("--recheck", action="store_true",
+                        help="re-verify saved quotes after a checker change, without calling the LLM")
     args = parser.parse_args()
 
-    cache = run_batch(load_applications(args.csv), limit=args.limit)
+    if args.recheck:
+        cache = load_cache()
+        changed = recheck(cache, load_applications(args.csv))
+        save_cache(cache)
+        print(f"rechecked {cache_path().name}: {changed} quote results changed, no API calls")
+    else:
+        cache = run_batch(load_applications(args.csv), limit=args.limit)
     ok = sum(r["status"] == "OK" for r in cache.values())
     failed = sum(f.split(":")[0] in ("UNVERIFIED_EVIDENCE", "EMPTY_EVIDENCE")
                  for r in cache.values() for f in r["flags"])

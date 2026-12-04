@@ -6,7 +6,7 @@ import pytest
 
 import ai_assess
 import mock_llm
-from config import (AI_MAX, EVAL_DIR, EVAL_LABELS_PATH, EVAL_MIN_ACCURACY, LLM_MODEL, POLICY,
+from config import (AI_MAX, EVAL_LABELS_PATH, EVAL_MIN_ACCURACY, EVAL_RESULTS_DIR, LLM_MODEL, POLICY,
                     PROMPT_VERSION)
 from data_gen import generate
 from scoring import score_applications
@@ -49,7 +49,7 @@ def test_evaluation_code_on_mock_answers(run):
 
 def test_release_gate_for_current_prompt():
     # real-model results on the evaluation set, written by eval_report.py for the prompt in config.py
-    path = EVAL_DIR / f"eval_cache_{LLM_MODEL}_{PROMPT_VERSION}.json"
+    path = EVAL_RESULTS_DIR / f"eval_cache_{LLM_MODEL}_{PROMPT_VERSION}.json"
     if not path.exists():
         pytest.skip(f"no evaluation yet for {LLM_MODEL} prompt {PROMPT_VERSION}: run eval_report.py")
     result = ai_assess.evaluate(json.loads(path.read_text(encoding="utf-8")), pd.read_csv(EVAL_LABELS_PATH))

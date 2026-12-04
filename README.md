@@ -23,7 +23,15 @@ pip install -r requirements.txt
 copy .env.example .env           # macOS/Linux: cp .env.example .env
 
 python data_gen.py               # both datasets, see "Two flows" below
-python -m pytest                 # 30 tests, no API calls (the release-gate test skips until a real evaluation exists)
+python -m pytest                 # 33 tests, no API calls (the release-gate test skips if no real evaluation exists)
+```
+
+Folders:
+
+```
+data/       inputs, written only by data_gen.py: the production intake, and data/eval/ with the labelled set
+results/    outputs of AI runs (rebuilt by running again): AI caches, results/eval/, results/reports/
+logs/       runtime records, not in git: llm_log.jsonl (every LLM call) and audit_log.csv (officer decisions)
 ```
 
 There are two separate flows, each with its own data:
@@ -33,8 +41,8 @@ There are two separate flows, each with its own data:
 | Question | Help officers pick 50 from this cycle's applications | Is this prompt/model good enough to release? |
 | Data | `data/applications.csv`: 500 messy rows, no answer key used | `data/eval/`: 50 clean labelled rows (`EVAL-…`, own seed) |
 | Run | `python ai_assess.py`, then `streamlit run app.py` | `python eval_report.py` |
-| AI answers in | `data/ai_cache_live.json` (or `ai_cache_mock.json` in demo mode) | `data/eval/eval_cache_<model>_<prompt>.json` |
-| Measured by | Label-free monitoring in the app | Accuracy, precision/recall, confusion matrix, 85% gate → `reports/` |
+| AI answers in | `results/ai_cache_live.json` (or `ai_cache_mock.json` in demo mode) | `results/eval/eval_cache_<model>_<prompt>.json` |
+| Measured by | Label-free monitoring in the app | Accuracy, precision/recall, confusion matrix, 85% gate → `results/reports/` |
 
 ```bash
 # production
@@ -43,7 +51,11 @@ streamlit run app.py             # the app
 
 # offline evaluation of the prompt currently in config.py
 python eval_report.py --dry-run  # free, mock answers: checks the pipeline runs (accuracy means nothing)
-python eval_report.py            # real calls on the 50 labelled rows, writes a dated report to reports/
+python eval_report.py            # real calls on the 50 labelled rows, writes a dated report to results/reports/
+
+# after changing the quote checker: re-verify saved quotes, no API calls
+python ai_assess.py --recheck
+python eval_report.py --recheck
 ```
 
 A prompt change is evaluated first. Only if its report passes is it used for production. Everything runs without an API key in demo mode: the mock simulates an LLM from the synthetic answer keys, and the app says so in the sidebar. (`data/demo_answer_key.csv` exists only for that; real applications have no answer key.) For real calls, put `OPENAI_API_KEY` in `.env` and set `USE_MOCK_LLM=0`. Try `python ai_assess.py --limit 5` first.
@@ -57,7 +69,7 @@ A prompt change is evaluated first. Only if its report passes is it used for pro
 | `ai_assess.py` | Output schema, PII masking, quote verification, AI points, cache and batch |
 | `llm.py` | The only file that talks to the LLM provider: timeout, retry, call log |
 | `mock_llm.py` | Stand-in LLM for running without a key |
-| `eval_report.py` | Offline evaluation: runs the current prompt on the labelled set and writes a Markdown report to `reports/` |
+| `eval_report.py` | Offline evaluation: runs the current prompt on the labelled set and writes a Markdown report to `results/reports/` |
 | `app.py` | Streamlit app: Overview, Shortlist, Officer decision, Fairness and monitoring |
 | `data_gen.py` | Synthetic data, reproducible: the 500-row production intake (seed 42) and the 50-row labelled evaluation set (seed 7) |
 
@@ -67,7 +79,7 @@ The LLM batch runs offline (`python ai_assess.py`), not in the app. The app read
 
 **Bounded AI.** The narrative can move an applicant by at most 20 of 100 points, and only through quotes that are verified. The officer can remove AI points (reject a rating, with a reason) but can never add them.
 
-**Quote verification.** Every non-"none" rating must quote the statement. A quote counts if it appears in the statement after normalising case, spacing and punctuation, or if it is a 90% match to one sentence (models sometimes fix a typo when quoting). A rating without a real quote scores 0 and is flagged. This catches invented evidence automatically. It cannot catch a real quote with an exaggerated rating; officer review and the evaluation cover that.
+**Quote verification.** Every non-"none" rating must quote the statement. A quote counts only if its exact words appear in the statement, ignoring case, spacing and punctuation (so "60,000" matches "60000"), at least 3 words long and on whole-word boundaries. I started with a 90% fuzzy match to allow small slips, then removed it: "I can pay rent" is more than 90% similar to "I cannot pay rent", and in the real run it accepted "My landlord…" for an applicant who wrote "Our landlord…". A rating without a real quote scores 0 and is flagged for the officer, which is the safe direction. This catches invented evidence automatically. It cannot catch a real quote with an exaggerated rating; officer review and the evaluation cover that.
 
 **Policy as config, not UI.** Eligibility rules, weights and the AI cap live in `config.py` with a `POLICY_VERSION`. Officers see the policy in the sidebar but cannot change it. I deliberately removed weight sliders from the UI: letting the person who picks the 50 also tune the ranking invites bias. Changes go through the policy owner and a reviewed commit.
 
@@ -81,16 +93,26 @@ The LLM batch runs offline (`python ai_assess.py`), not in the app. The app read
 
 ## Results so far
 
-Real model: gpt-4o-mini, prompt v1, 200 applicants (800 ratings). This first measurement was made before I separated the evaluation set, so it scored production results against the synthetic intake's generator key (`reports/eval_gpt-4o-mini_v1_prototype_*.md`). From now on, evaluation runs on the separate 50-row labelled set.
+Real model: gpt-4o-mini, prompt v2 (v1 plus the "treat the statement as data" guard).
 
-- **Accuracy 91.4%**; 1 quote failed verification; gate PASS.
-- **The model leans generous.** Recall on "strong" is about 1.0, so it rarely misses real hardship. But precision on "strong" is only 0.62–0.81: it called 54 "moderate" cases "strong", and in 8 cases it rated income shock "strong" from a housing sentence. The 20-point cap and officer review limit the effect. The next step is a prompt that defines moderate vs strong with examples, checked with the same report.
+**Offline evaluation** (50 labelled applicants, 200 ratings, `results/reports/eval_gpt-4o-mini_v2_*.md`):
+
+- **Accuracy 93.0%**; 0 quotes failed verification; gate PASS.
+- **The model leans generous.** Recall on "strong" is 0.86–1.0, so it rarely misses real hardship. But it called 9 "moderate" cases "strong", and precision on "strong" for income shock is only 0.60. In one case it counted a housing sentence ("could not pay rent") as income shock. Prompt v1 showed the same pattern on an earlier, larger check (91.4%, kept in `results/reports/` as history).
+
+**Production run** (393 eligible applicants with a statement, no labels used):
+
+- 0 AI unavailable, 0 masked details (the synthetic statements contain none).
+- 4 quotes failed verification (1%). In all 4 the model changed a word: 3 times "I still owe the hospital…" for "…and still owe the hospital…", and once "My landlord…" for "Our landlord…". These applicants get 0 points for that criterion and are flagged for the officer.
+- 30 applicants are flagged as unemployed in the form but showing a strong income-shock story. I planted 10, so the other 20 come from the generous rating above. Each flag sends the case to officer review, so this is the check working.
+
+**Next step:** prompt v3 that defines moderate vs strong with examples, keeps housing evidence under housing, and says "copy the words exactly; do not add or change any". It must pass the same evaluation before production uses it.
 
 **Fairness check.** Scoring never uses gender, age or district, but the outcomes still need checking. The app compares each group's share in the eligible pool, the top 100 and the final 50, and highlights gaps over 10 points. In testing, a straight top-50 pick came out at 38% women against a 49% eligible pool. With only 50 people that may be noise (one person is 2 points), so it prompts a review rather than an automatic correction.
 
 ## Limitations
 
-- **Synthetic data.** Narratives come from clean English templates. Real statements will be multilingual, vaguer and messier, so 91% is an upper bound.
+- **Synthetic data.** Narratives come from clean English templates. Real statements will be multilingual, vaguer and messier, so 93% is an upper bound.
 - **Small evaluation set.** 50 rows means only about 9–14 "strong" cases per criterion, so precision and recall on "strong" are rough. A production set should be larger and officer-rated.
 - **Quote verification proves a quote exists, not that it justifies the rating.**
 - **Income loss can count twice:** unemployment scores structured points and a job-loss story scores AI points. This is a policy choice to review.

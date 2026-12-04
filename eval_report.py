@@ -1,10 +1,12 @@
-"""Offline evaluation: run the current prompt on the labelled evaluation set and write a report to reports/.
+"""Offline evaluation: run the current prompt on the labelled evaluation set and write a report to
+results/reports/.
 
   python eval_report.py              real LLM calls (needs OPENAI_API_KEY); already-done answers are reused
   python eval_report.py --dry-run    mock answers, free: checks the pipeline runs, the accuracy means nothing
+  python eval_report.py --recheck    re-verify saved quotes after a checker change, no API calls
 
-This is separate from production: its own dataset (data/eval/) and its own results, one file per model and
-prompt version. A new prompt goes to production (ai_assess.py) only after its report passes the gate.
+This is separate from production: its own dataset (data/eval/) and its own results (results/eval/), one file
+per model and prompt version. A new prompt goes to production (ai_assess.py) only after its report passes the gate.
 The officer app never shows these numbers, because real applications have no answer key.
 """
 import argparse
@@ -16,9 +18,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from ai_assess import CRITERIA, assess_one, evaluate, is_fresh
-from config import (BATCH_WORKERS, EVAL_APPLICATIONS_PATH, EVAL_DIR, EVAL_LABELS_PATH, EVAL_MIN_ACCURACY,
-                    POLICY_VERSION, PROMPT_VERSION, REPORTS_DIR)
+from ai_assess import CRITERIA, assess_one, evaluate, is_fresh, recheck
+from config import (BATCH_WORKERS, EVAL_APPLICATIONS_PATH, EVAL_LABELS_PATH, EVAL_MIN_ACCURACY, EVAL_RESULTS_DIR,
+                    LLM_MODEL, POLICY_VERSION, PROMPT_VERSION, REPORTS_DIR)
 from llm import model_name, use_mock
 from scoring import load_applications
 
@@ -134,16 +136,26 @@ def main():
                         help="use the mock instead of the real LLM (free; the accuracy is meaningless)")
     parser.add_argument("--csv", default=EVAL_APPLICATIONS_PATH, help="labelled applications to evaluate")
     parser.add_argument("--labels", default=EVAL_LABELS_PATH, help="answer key for those applications")
+    parser.add_argument("--recheck", action="store_true",
+                        help="re-verify saved quotes with the current checker and rewrite the report, no API calls")
     args = parser.parse_args()
 
     # this script decides the mode itself, whatever .env says for the app
     os.environ["USE_MOCK_LLM"] = "1" if args.dry_run else "0"
-    if not args.dry_run and use_mock():
+    if not args.dry_run and not args.recheck and use_mock():
         raise SystemExit("Real evaluation needs OPENAI_API_KEY in the environment or .env (or use --dry-run).")
 
     labels = pd.read_csv(args.labels)
-    path = EVAL_DIR / f"eval_cache_{model_name()}_{PROMPT_VERSION}.json"
-    cache = run_eval(load_applications(args.csv), labels, path)
+    path = EVAL_RESULTS_DIR / f"eval_cache_{'mock' if args.dry_run else LLM_MODEL}_{PROMPT_VERSION}.json"
+    if args.recheck:
+        if not path.exists():
+            raise SystemExit(f"Nothing to recheck: {path.name} does not exist yet.")
+        cache = json.loads(path.read_text(encoding="utf-8"))
+        changed = recheck(cache, load_applications(args.csv))
+        path.write_text(json.dumps(cache, indent=1), encoding="utf-8")
+        print(f"rechecked {path.name}: {changed} quote results changed, no API calls")
+    else:
+        cache = run_eval(load_applications(args.csv), labels, path)
     report, s = build_report(cache, labels, f"{Path(args.csv).name} + {Path(args.labels).name}")
     print(f"{s['model']} prompt {s['prompt']}: accuracy {s['overall']:.1%} on {s['n']} applicants, "
           f"{s['failed_quotes']} failed quotes, gate {'PASS' if s['passed'] else 'FAIL'}")
@@ -151,7 +163,6 @@ def main():
     if args.dry_run:
         print("dry run: pipeline works; no report written, since mock accuracy says nothing about the model")
         return
-    REPORTS_DIR.mkdir(exist_ok=True)
     out = REPORTS_DIR / f"eval_{s['model']}_{s['prompt']}_{Path(args.csv).stem}_{date.today()}.md"
     out.write_text(report, encoding="utf-8")
     print(f"report: {out}")

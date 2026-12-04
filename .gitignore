@@ -2,8 +2,7 @@
 __pycache__/
 .pytest_cache/
 .venv/
-data/audit_log.csv
-data/llm_log.jsonl
 .streamlit/secrets.toml
 PLAN.md
-data/eval/eval_cache_mock_*.json
+logs/
+results/eval/eval_cache_mock_*.json
