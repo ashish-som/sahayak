@@ -3,6 +3,4 @@ __pycache__/
 .pytest_cache/
 .venv/
 .streamlit/secrets.toml
-PLAN.md
-INTERVIEW.md
 logs/
