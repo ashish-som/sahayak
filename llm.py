@@ -15,12 +15,9 @@ Schema = TypeVar("Schema", bound=BaseModel)
 LOG_LOCK = threading.Lock()
 
 
-def use_mock() -> bool:
-    return os.getenv("USE_MOCK_LLM") == "1" or not os.getenv("OPENAI_API_KEY")
-
-
-def model_name() -> str:
-    return "mock" if use_mock() else config.LLM_MODEL
+def has_key() -> bool:
+    """Without a key nothing can call the model: the app shows saved results only."""
+    return bool(os.getenv("OPENAI_API_KEY"))
 
 
 def log_call(app_id: str, attempts: int, start: float, usage, status: str, error: str | None = None):

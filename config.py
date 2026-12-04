@@ -6,8 +6,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# Policy comes from the scheme guidelines. Officers can see it in the app but not change it;
-# the sidebar weight sliders are for exploring only and are recorded with each decision.
+# Policy comes from the scheme guidelines. Officers can see it in the app but not change it.
 POLICY_VERSION = "2026-12-v1"
 POLICY = {
     "max_income": 120000,
@@ -26,7 +25,8 @@ FAIRNESS_GAP = 10
 # the narrative can move someone by at most 20 of 100 points; the rules carry the rest
 AI_MAX = 20
 
-# LLM. Key, model and mock flag come from the environment (.env locally, secrets when deployed).
+# LLM. Key and model come from the environment (.env locally). With no key the app is read-only:
+# it shows the saved results and cannot call the model.
 LLM_MODEL = os.getenv("LLM_MODEL", "gpt-4o-mini")
 LLM_TEMPERATURE = 0
 LLM_TIMEOUT = 30       
@@ -35,10 +35,6 @@ BATCH_WORKERS = 5
 
 # Offline evaluation: a prompt or model change must reach this accuracy on the labelled set before release
 EVAL_MIN_ACCURACY = 0.85
-
-# Mock mode noise, so eval and quote verification have something to show without an API key
-MOCK_SHIFT_RATE = 0.08
-MOCK_FAKE_QUOTE_RATE = 0.03
 
 # Bump PROMPT_VERSION on any prompt change; cached results from older versions get re-run.
 # v3: defines moderate vs strong and keeps housing evidence out of income (v2 over-rated "strong"),
@@ -78,20 +74,17 @@ USER_TEMPLATE = "Applicant statement:\n{narrative}"
 
 ROOT = Path(__file__).parent
 
-# Inputs, written only by data_gen.py. Real applications have no answer key: the demo key exists only
-# so mock mode can fake an LLM on the synthetic intake, and nothing is ever evaluated against it.
+# Inputs, written only by data_gen.py: the production intake (no answer key, like real applications)
+# and the labelled evaluation set. The labels sit in their own file so they never enter the pipeline.
 DATA_DIR = ROOT / "data"
 APPLICATIONS_PATH = DATA_DIR / "applications.csv"
-DEMO_KEY_PATH = DATA_DIR / "demo_answer_key.csv"
 EVAL_DATA_DIR = DATA_DIR / "eval"
 EVAL_APPLICATIONS_PATH = EVAL_DATA_DIR / "eval_applications.csv"
 EVAL_LABELS_PATH = EVAL_DATA_DIR / "eval_labels.csv"
 
 # Results of AI runs; they can be rebuilt by running again
 RESULTS_DIR = ROOT / "results"
-# separate caches so a mock run can never overwrite real model output
-MOCK_CACHE_PATH = RESULTS_DIR / "ai_cache_mock.json"
-LIVE_CACHE_PATH = RESULTS_DIR / "ai_cache_live.json"
+AI_CACHE_PATH = RESULTS_DIR / "ai_cache.json"
 # offline evaluation: one file per model and prompt, plus the Markdown reports
 EVAL_RESULTS_DIR = RESULTS_DIR / "eval"
 REPORTS_DIR = RESULTS_DIR / "reports"

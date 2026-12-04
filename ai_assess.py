@@ -9,10 +9,8 @@ from typing import Literal
 import pandas as pd
 from pydantic import BaseModel
 
-from config import (AI_MAX, APPLICATIONS_PATH, BATCH_WORKERS, LIVE_CACHE_PATH, MOCK_CACHE_PATH, POLICY,
-                    PROMPT_VERSION)
-from llm import call_llm, model_name, use_mock
-from mock_llm import mock_response
+from config import AI_CACHE_PATH, AI_MAX, APPLICATIONS_PATH, BATCH_WORKERS, LLM_MODEL, POLICY, PROMPT_VERSION
+from llm import call_llm, has_key
 from scoring import check_eligibility, load_applications, validate
 
 
@@ -103,13 +101,10 @@ def narrative_hash(narrative: str) -> str:
 
 def assess_one(app_id: str, narrative: str, name: str = "") -> dict:
     """Mask, assess and validate one narrative. Never raises: failures come back as AI_UNAVAILABLE."""
-    meta = {"prompt_version": PROMPT_VERSION, "model": model_name(), "narrative_hash": narrative_hash(narrative)}
+    meta = {"prompt_version": PROMPT_VERSION, "model": LLM_MODEL, "narrative_hash": narrative_hash(narrative)}
     masked, n_masked = mask_pii(narrative, name)
     try:
-        if use_mock():
-            a = Assessment.model_validate(mock_response(app_id, masked))
-        else:
-            a = call_llm(app_id, masked, Assessment)
+        a = call_llm(app_id, masked, Assessment)
     except Exception as e:  # one bad applicant must not stop the batch; a person reads it instead
         return {"status": "AI_UNAVAILABLE", "error": f"{type(e).__name__}: {e}"[:300],
                 "ai_score": 0, "flags": [], "masked": n_masked, **meta}
@@ -136,23 +131,18 @@ def recheck(cache: dict, df: pd.DataFrame) -> int:
 def is_fresh(entry: dict | None, narrative: str) -> bool:
     # re-run if the prompt, model or narrative changed, or the last attempt failed
     return (entry is not None and entry["status"] == "OK"
-            and entry["prompt_version"] == PROMPT_VERSION and entry["model"] == model_name()
+            and entry["prompt_version"] == PROMPT_VERSION and entry["model"] == LLM_MODEL
             and entry["narrative_hash"] == narrative_hash(narrative))
 
 
-def cache_path():
-    return MOCK_CACHE_PATH if use_mock() else LIVE_CACHE_PATH
-
-
 def load_cache() -> dict:
-    path = cache_path()
-    if path.exists():
-        return json.loads(path.read_text(encoding="utf-8"))
+    if AI_CACHE_PATH.exists():
+        return json.loads(AI_CACHE_PATH.read_text(encoding="utf-8"))
     return {}
 
 
 def save_cache(cache: dict):
-    cache_path().write_text(json.dumps(cache, indent=1), encoding="utf-8")
+    AI_CACHE_PATH.write_text(json.dumps(cache, indent=1), encoding="utf-8")
 
 
 def evaluate(cache: dict, labels: pd.DataFrame) -> dict:
@@ -176,8 +166,8 @@ def run_batch(df: pd.DataFrame, workers: int = BATCH_WORKERS, limit: int | None 
     rows = validate(df).to_dict("records")
     todo = [r for r in rows if r["valid"] and check_eligibility(r)[0] and r["narrative"].strip()
             and not is_fresh(cache.get(r["app_id"]), r["narrative"])][:limit]
-    print(f"{len(todo)} to assess ({model_name()}, prompt {PROMPT_VERSION}), {len(cache)} already in "
-          f"{cache_path().name}")
+    print(f"{len(todo)} to assess ({LLM_MODEL}, prompt {PROMPT_VERSION}), {len(cache)} already in "
+          f"{AI_CACHE_PATH.name}")
 
     with ThreadPoolExecutor(workers) as pool:
         results = pool.map(lambda r: assess_one(r["app_id"], r["narrative"], r["name"]), todo)
@@ -202,8 +192,10 @@ def main():
         cache = load_cache()
         changed = recheck(cache, load_applications(args.csv))
         save_cache(cache)
-        print(f"rechecked {cache_path().name}: {changed} quote results changed, no API calls")
+        print(f"rechecked {AI_CACHE_PATH.name}: {changed} quote results changed, no API calls")
     else:
+        if not has_key():
+            raise SystemExit("Needs OPENAI_API_KEY in the environment or .env (--recheck works without it).")
         cache = run_batch(load_applications(args.csv), limit=args.limit)
     ok = sum(r["status"] == "OK" for r in cache.values())
     failed = sum(f.split(":")[0] in ("UNVERIFIED_EVIDENCE", "EMPTY_EVIDENCE")

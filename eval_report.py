@@ -2,7 +2,6 @@
 results/reports/.
 
   python eval_report.py              real LLM calls (needs OPENAI_API_KEY); already-done answers are reused
-  python eval_report.py --dry-run    mock answers, free: checks the pipeline runs, the accuracy means nothing
   python eval_report.py --recheck    re-verify saved quotes after a checker change, no API calls
 
 This is separate from production: its own dataset (data/eval/) and its own results (results/eval/), one file
@@ -11,7 +10,6 @@ The officer app never shows these numbers, because real applications have no ans
 """
 import argparse
 import json
-import os
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
@@ -21,7 +19,7 @@ import pandas as pd
 from ai_assess import CRITERIA, assess_one, evaluate, is_fresh, recheck
 from config import (BATCH_WORKERS, EVAL_APPLICATIONS_PATH, EVAL_LABELS_PATH, EVAL_MIN_ACCURACY, EVAL_RESULTS_DIR,
                     LLM_MODEL, POLICY_VERSION, PROMPT_VERSION, REPORTS_DIR)
-from llm import model_name, use_mock
+from llm import has_key
 from scoring import load_applications
 
 LEVELS = ["none", "moderate", "strong"]
@@ -34,7 +32,7 @@ def run_eval(apps: pd.DataFrame, labels: pd.DataFrame, path: Path) -> dict:
     rows = apps[apps["app_id"].isin(labels["app_id"]) & apps["narrative"].str.strip().ne("")]
     todo = [r for r in rows.drop_duplicates("app_id").itertuples()
             if not is_fresh(cache.get(r.app_id), r.narrative)]
-    print(f"{len(todo)} to assess ({model_name()}, prompt {PROMPT_VERSION}), {len(cache)} already in {path.name}")
+    print(f"{len(todo)} to assess ({LLM_MODEL}, prompt {PROMPT_VERSION}), {len(cache)} already in {path.name}")
 
     path.parent.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(BATCH_WORKERS) as pool:
@@ -132,21 +130,17 @@ def build_report(cache: dict, labels: pd.DataFrame, eval_set: str) -> tuple[str,
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--dry-run", action="store_true",
-                        help="use the mock instead of the real LLM (free; the accuracy is meaningless)")
     parser.add_argument("--csv", default=EVAL_APPLICATIONS_PATH, help="labelled applications to evaluate")
     parser.add_argument("--labels", default=EVAL_LABELS_PATH, help="answer key for those applications")
     parser.add_argument("--recheck", action="store_true",
                         help="re-verify saved quotes with the current checker and rewrite the report, no API calls")
     args = parser.parse_args()
 
-    # this script decides the mode itself, whatever .env says for the app
-    os.environ["USE_MOCK_LLM"] = "1" if args.dry_run else "0"
-    if not args.dry_run and not args.recheck and use_mock():
-        raise SystemExit("Real evaluation needs OPENAI_API_KEY in the environment or .env (or use --dry-run).")
+    if not args.recheck and not has_key():
+        raise SystemExit("Evaluation needs OPENAI_API_KEY in the environment or .env (--recheck works without it).")
 
     labels = pd.read_csv(args.labels)
-    path = EVAL_RESULTS_DIR / f"eval_cache_{'mock' if args.dry_run else LLM_MODEL}_{PROMPT_VERSION}.json"
+    path = EVAL_RESULTS_DIR / f"eval_cache_{LLM_MODEL}_{PROMPT_VERSION}.json"
     if args.recheck:
         if not path.exists():
             raise SystemExit(f"Nothing to recheck: {path.name} does not exist yet.")
@@ -159,10 +153,6 @@ def main():
     report, s = build_report(cache, labels, f"{Path(args.csv).name} + {Path(args.labels).name}")
     print(f"{s['model']} prompt {s['prompt']}: accuracy {s['overall']:.1%} on {s['n']} applicants, "
           f"{s['failed_quotes']} failed quotes, gate {'PASS' if s['passed'] else 'FAIL'}")
-
-    if args.dry_run:
-        print("dry run: pipeline works; no report written, since mock accuracy says nothing about the model")
-        return
     out = REPORTS_DIR / f"eval_{s['model']}_{s['prompt']}_{Path(args.csv).stem}_{date.today()}.md"
     out.write_text(report, encoding="utf-8")
     print(f"report: {out}")

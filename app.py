@@ -7,7 +7,7 @@ import streamlit as st
 from ai_assess import CRITERIA, assess_one, load_cache, narrative_hash, save_cache
 from config import (AI_MAX, APPLICATIONS_PATH, AUDIT_LOG_PATH, FAIRNESS_GAP, POLICY,
                     POLICY_VERSION, PROMPT_VERSION)
-from llm import model_name, use_mock
+from llm import has_key
 from scoring import inr, load_applications, score_applications
 
 st.set_page_config(page_title="Sahayak · Benefit Application Prioritisation", layout="wide")
@@ -37,17 +37,27 @@ def explain(flag):
     return FLAG_TEXT.get(kind, kind).format(criterion.replace("_", " "))
 
 
-def sidebar():
+def results_label(cache):
+    """Which model and prompt made the saved AI ratings, e.g. 'gpt-4o-mini, prompt v3'."""
+    if not cache:
+        return "none saved yet"
+    models = "+".join(sorted({r["model"] for r in cache.values()}))
+    prompts = "+".join(sorted({r["prompt_version"] for r in cache.values()}))
+    return f"{models}, prompt {prompts}"
+
+
+def sidebar(cache):
     st.sidebar.title("Sahayak")
     st.sidebar.header("Data")
     uploaded = st.sidebar.file_uploader("Applications CSV", type="csv",
                                         help=f"Leave empty to use {APPLICATIONS_PATH.name}")
 
-    # always say where the AI ratings came from, so a demo is never mistaken for the real thing
-    if use_mock():
-        st.sidebar.info("Demo mode: AI ratings are simulated from test data, not a live model.")
+    # always say where the AI ratings came from and whether they can change
+    if has_key():
+        st.sidebar.success(f"AI ratings: {results_label(cache)}. Re-run calls the live model.")
     else:
-        st.sidebar.success(f"AI ratings: live model ({model_name()}).")
+        st.sidebar.info(f"AI ratings: saved results ({results_label(cache)}). Read-only: there is no "
+                        "API key here, so the AI cannot be re-run.")
 
     # weights are policy: letting the person who picks the 50 also tune the ranking invites bias
     st.sidebar.header(f"Policy {POLICY_VERSION}")
@@ -179,7 +189,7 @@ def detail_card(row, ai):
     with st.expander("Full statement"):
         st.write(row["narrative"] or "_empty_")
 
-    if row["narrative"].strip() and st.button("Re-run AI assessment", key=f"rerun_{row['app_id']}"):
+    if has_key() and row["narrative"].strip() and st.button("Re-run AI assessment", key=f"rerun_{row['app_id']}"):
         with st.spinner("Assessing..."):
             result = assess_one(row["app_id"], row["narrative"], row["name"])
         cache = load_cache()
@@ -316,17 +326,19 @@ def review_section(df, ai):
             st.rerun()
 
 
-def audit_rows(df, officer):
+def audit_rows(df, ai, officer):
     s, size, top = st.session_state, POLICY["shortlist_size"], POLICY["reason_required_top"]
     now = datetime.now().isoformat(timespec="seconds")
     ranked = df[df["rank"].notna()].set_index("app_id")
     rows = []
 
     def add(app_id, action, reason):
+        # the model and prompt that actually rated this applicant (blank if there was no statement)
+        result = ai.get(app_id, {})
         rows.append({"timestamp": now, "officer": officer, "app_id": app_id, "action": action,
                      "ai_rank": int(ranked.at[app_id, "rank"]), "final_score": ranked.at[app_id, "final_score"],
-                     "reason": reason, "policy_version": POLICY_VERSION, "prompt_version": PROMPT_VERSION,
-                     "model": model_name()})
+                     "reason": reason, "policy_version": POLICY_VERSION,
+                     "prompt_version": result.get("prompt_version", ""), "model": result.get("model", "")})
 
     for app_id in sorted(s.selected, key=lambda a: ranked.at[a, "rank"]):
         outside = ranked.at[app_id, "rank"] > size
@@ -408,7 +420,7 @@ def monitoring(df, ai):
     table = pd.DataFrame(rows).T
     st.dataframe(table.style.format("{:.0%}", subset=["none", "moderate", "strong"])
                  .format("{:.0f}", subset=["failed quotes", "officer rejections"]), width="stretch")
-    st.caption(f"Ratings: {'simulated (demo mode)' if use_mock() else 'live model ' + model_name()}. "
+    st.caption(f"Ratings: {results_label(ai)}. "
                "Compare these between cycles: a jump in 'strong' ratings, failed quotes or officer rejections "
                "means the prompt, the model or the applications have changed, so re-run the evaluation.")
 
@@ -448,7 +460,7 @@ def decision_tab(df, ai):
     if problems:
         st.caption("To submit: " + ", ".join(problems) + ".")
     if st.button("Submit final selection", type="primary", disabled=bool(problems)):
-        rows = audit_rows(df, officer.strip())
+        rows = audit_rows(df, ai, officer.strip())
         pd.DataFrame(rows).to_csv(AUDIT_LOG_PATH, mode="a", header=not AUDIT_LOG_PATH.exists(), index=False)
         s.final = sorted(s.selected)
         st.success(f"Submitted {final} selections ({len(rows)} audit entries written).")
@@ -457,16 +469,17 @@ def decision_tab(df, ai):
                            file_name="audit_log.csv", mime="text/csv")
 
 
-uploaded = sidebar()
+if "ai" not in st.session_state:
+    st.session_state.update(ai=load_cache(), selected=set(), extras=[], reasons={}, rejections={},
+                            editor_v=0, final=None)
+
+uploaded = sidebar(st.session_state.ai)
 try:
     apps = load_applications(uploaded or APPLICATIONS_PATH)
 except ValueError as e:
     st.error(f"Could not read the applications file: {e}")
     st.stop()
 
-if "ai" not in st.session_state:
-    st.session_state.update(ai=load_cache(), selected=set(), extras=[], reasons={}, rejections={},
-                            editor_v=0, final=None)
 ai = matching_ai(apps, st.session_state.ai)
 df = score_applications(apps, ai, rejected=rejected_map())
 

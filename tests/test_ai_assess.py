@@ -97,9 +97,8 @@ def test_amounts_are_not_masked():
 
 
 def test_one_failure_does_not_raise(monkeypatch):
-    def broken(app_id, narrative):
+    def broken(app_id, narrative, schema):
         raise KeyError("boom")
-    monkeypatch.setattr(ai_assess, "use_mock", lambda: True)
-    monkeypatch.setattr(ai_assess, "mock_response", broken)
+    monkeypatch.setattr(ai_assess, "call_llm", broken)
     result = assess_one("APP-0001", NARRATIVE)
     assert result["status"] == "AI_UNAVAILABLE" and "KeyError" in result["error"]

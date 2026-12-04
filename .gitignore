@@ -5,4 +5,3 @@ __pycache__/
 .streamlit/secrets.toml
 PLAN.md
 logs/
-results/eval/eval_cache_mock_*.json

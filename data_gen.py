@@ -3,8 +3,7 @@ import random
 
 import pandas as pd
 
-from config import (APPLICATIONS_PATH, DATA_DIR, DEMO_KEY_PATH, EVAL_APPLICATIONS_PATH, EVAL_LABELS_PATH,
-                    POLICY)
+from config import APPLICATIONS_PATH, DATA_DIR, EVAL_APPLICATIONS_PATH, EVAL_LABELS_PATH, POLICY
 
 SEED = 42
 N = 500
@@ -187,11 +186,11 @@ def generate(seed: int = SEED, n: int = N, messy: bool = True,
 
 
 def main():
-    # production: messy, like a real intake. Its answer key exists only so mock mode can fake an LLM.
+    # production: messy, like a real intake. Real applications have no answer key, so its labels are
+    # only used for the summary printed below and are not saved.
     apps, labels = generate()
     DATA_DIR.mkdir(exist_ok=True)
     apps.to_csv(APPLICATIONS_PATH, index=False)
-    labels.to_csv(DEMO_KEY_PATH, index=False)
 
     # evaluation: a separate, clean, labelled set with its own seed and ids, never shown in the app
     eval_apps, eval_labels = generate(seed=EVAL_SEED, n=EVAL_N, messy=False, prefix="EVAL")
