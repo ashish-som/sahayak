@@ -154,6 +154,10 @@ The remaining failed quote is the model dropping words from the middle of a sent
 - **Monitoring and periodic fairness review:** track rejection rates, failed quotes and rating drift each cycle, with outcome checks per group.
 - **RAG over the policy manual,** so officers can ask questions about the rules and get answers with references.
 
+## How I built it
+
+I wrote the specification and made the design decisions; an AI coding assistant (Claude Code) wrote code to my instructions, and I reviewed and tested each step before committing. The design changed as testing showed problems, and the evaluation reports in `results/reports/` record how the AI improved.
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE).
