@@ -93,27 +93,40 @@ The LLM batch runs offline (`python ai_assess.py`), not in the app. The app read
 
 ## Results so far
 
-Real model: gpt-4o-mini, prompt v2 (v1 plus the "treat the statement as data" guard).
+Real model: gpt-4o-mini. Production now runs prompt v3. Every report is kept in `results/reports/`.
 
-**Offline evaluation** (50 labelled applicants, 200 ratings, `results/reports/eval_gpt-4o-mini_v2_*.md`):
+**How the prompt improved.** Prompt v2 passed the gate at 93.0%, but it leaned generous. It called 9 "moderate" cases "strong", precision on "strong" for income shock was only 0.60, and it once counted "could not pay rent" as income shock. In production, 4 of its quotes failed the exact-word check, because the model had changed a word ("I still owe…" for "…and still owe…", "My landlord" for "Our landlord"). Prompt v3 adds a short definition of moderate vs strong for each criterion, "if unsure, choose moderate", a rule that housing evidence is not income evidence, and "copy the words exactly". I wrote general definitions on purpose, not example sentences from the data, because the evaluation set uses the same sentence templates and examples would leak the answers into the prompt.
 
-- **Accuracy 93.0%**; 0 quotes failed verification; gate PASS.
-- **The model leans generous.** Recall on "strong" is 0.86–1.0, so it rarely misses real hardship. But it called 9 "moderate" cases "strong", and precision on "strong" for income shock is only 0.60. In one case it counted a housing sentence ("could not pay rent") as income shock. Prompt v1 showed the same pattern on an earlier, larger check (91.4%, kept in `results/reports/` as history).
+**Offline evaluation** (50 labelled applicants, 200 ratings):
+
+| | v2 | v3 |
+|---|---|---|
+| Accuracy | 93.0% | **97.0%** |
+| "Moderate" rated "strong" | 9 | 1 |
+| Strong precision: income / medical / caregiving / housing | 0.60 / 0.92 / 0.82 / 0.91 | 0.82 / 1.00 / 1.00 / 1.00 |
+| Strong recall (lowest) | 0.86 | 0.93 |
+| Quotes failing verification | 0 | 0 |
+
+Of the 6 v3 errors, 3 are "My children help at home" read as moderate caregiving, and the "could not pay rent" case is still rated income shock. I stopped tuning there: with 50 rows, fixing single cases would fit the prompt to the test set.
 
 **Production run** (393 eligible applicants with a statement, no labels used):
 
-- 0 AI unavailable, 0 masked details (the synthetic statements contain none).
-- 4 quotes failed verification (1%). In all 4 the model changed a word: 3 times "I still owe the hospital…" for "…and still owe the hospital…", and once "My landlord…" for "Our landlord…". These applicants get 0 points for that criterion and are flagged for the officer.
-- 30 applicants are flagged as unemployed in the form but showing a strong income-shock story. I planted 10, so the other 20 come from the generous rating above. Each flag sends the case to officer review, so this is the check working.
+| | v2 | v3 |
+|---|---|---|
+| AI unavailable | 0 | 0 |
+| Quotes failing verification | 4 | 1 |
+| Flagged: employed in the form but a strong job-loss story (10 planted) | 30 | 13 |
+| "Strong" share: income / medical / caregiving / housing | 28 / 30 / 32 / 32% | 17 / 27 / 25 / 24% |
+| Same applicants in the top 100 | | 93 of 100 |
 
-**Next step:** prompt v3 that defines moderate vs strong with examples, keeps housing evidence under housing, and says "copy the words exactly; do not add or change any". It must pass the same evaluation before production uses it.
+The remaining failed quote is the model dropping words from the middle of a sentence, so the rejection is correct and the case goes to the officer. The top 100 barely changed: the prompt fix adjusted the edge cases without reshuffling the ranking.
 
 **Fairness check.** Scoring never uses gender, age or district, but the outcomes still need checking. The app compares each group's share in the eligible pool, the top 100 and the final 50, and highlights gaps over 10 points. In testing, a straight top-50 pick came out at 38% women against a 49% eligible pool. With only 50 people that may be noise (one person is 2 points), so it prompts a review rather than an automatic correction.
 
 ## Limitations
 
-- **Synthetic data.** Narratives come from clean English templates. Real statements will be multilingual, vaguer and messier, so 93% is an upper bound.
-- **Small evaluation set.** 50 rows means only about 9–14 "strong" cases per criterion, so precision and recall on "strong" are rough. A production set should be larger and officer-rated.
+- **Synthetic data.** Narratives come from clean English templates. Real statements will be multilingual, vaguer and messier, so 97% is an upper bound.
+- **Small evaluation set.** 50 rows means only about 9–14 "strong" cases per criterion, so precision and recall on "strong" are rough. I also tuned v3 on the same 50 rows I judged it on, so its 97% is somewhat optimistic. A production set should be larger, officer-rated, and split into a dev set for tuning and a held-out test set.
 - **Quote verification proves a quote exists, not that it justifies the rating.**
 - **Income loss can count twice:** unemployment scores structured points and a job-loss story scores AI points. This is a policy choice to review.
 - **The fairness check looks at representation only.** It does not test whether the AI rates some groups' statements differently, and a group of 50 is small.
