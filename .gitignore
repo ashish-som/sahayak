@@ -6,3 +6,4 @@ data/audit_log.csv
 data/llm_log.jsonl
 .streamlit/secrets.toml
 PLAN.md
+data/eval/eval_cache_mock_*.json

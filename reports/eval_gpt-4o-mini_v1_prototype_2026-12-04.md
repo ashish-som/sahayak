@@ -1,3 +1,5 @@
+> **Historical report, made before the evaluation set was separated.** These 200 ratings came from the production run on the synthetic intake, scored against that intake's generator key. Later reports use the separate labelled set in `data/eval/`.
+
 # AI evaluation report
 
 | | |
@@ -6,7 +8,7 @@
 | Model | gpt-4o-mini |
 | Prompt version | v1 |
 | Policy version | 2026-12-v1 |
-| Evaluation set | labels.csv (synthetic templates), 200 applicants, 800 ratings |
+| Evaluation set | production results (synthetic intake) + its generator key, 200 applicants, 800 ratings |
 | Release gate (>= 85% overall) | PASS (91.4%) |
 
 ## Overall

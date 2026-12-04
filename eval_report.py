@@ -1,19 +1,49 @@
-"""Offline evaluation of AI ratings against the labelled set; writes a Markdown report to reports/.
+"""Offline evaluation: run the current prompt on the labelled evaluation set and write a report to reports/.
 
-Run before a release or after any prompt/model change. The officer app never shows these numbers:
-live applications have no answer key, so the app shows label-free monitoring instead.
+  python eval_report.py              real LLM calls (needs OPENAI_API_KEY); already-done answers are reused
+  python eval_report.py --dry-run    mock answers, free: checks the pipeline runs, the accuracy means nothing
+
+This is separate from production: its own dataset (data/eval/) and its own results, one file per model and
+prompt version. A new prompt goes to production (ai_assess.py) only after its report passes the gate.
+The officer app never shows these numbers, because real applications have no answer key.
 """
 import argparse
 import json
+import os
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
+from pathlib import Path
 
 import pandas as pd
 
-from ai_assess import CRITERIA, evaluate
-from config import EVAL_MIN_ACCURACY, LABELS_PATH, LIVE_CACHE_PATH, MOCK_CACHE_PATH, POLICY_VERSION, REPORTS_DIR
-from llm import use_mock
+from ai_assess import CRITERIA, assess_one, evaluate, is_fresh
+from config import (BATCH_WORKERS, EVAL_APPLICATIONS_PATH, EVAL_DIR, EVAL_LABELS_PATH, EVAL_MIN_ACCURACY,
+                    POLICY_VERSION, PROMPT_VERSION, REPORTS_DIR)
+from llm import model_name, use_mock
+from scoring import load_applications
 
 LEVELS = ["none", "moderate", "strong"]
+
+
+def run_eval(apps: pd.DataFrame, labels: pd.DataFrame, path: Path) -> dict:
+    """Assess every labelled applicant that has a statement. Already-done ones are reused, not paid for twice."""
+    cache = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    # unlike the production batch, eligibility does not matter here: the AI should read every statement well
+    rows = apps[apps["app_id"].isin(labels["app_id"]) & apps["narrative"].str.strip().ne("")]
+    todo = [r for r in rows.drop_duplicates("app_id").itertuples()
+            if not is_fresh(cache.get(r.app_id), r.narrative)]
+    print(f"{len(todo)} to assess ({model_name()}, prompt {PROMPT_VERSION}), {len(cache)} already in {path.name}")
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with ThreadPoolExecutor(BATCH_WORKERS) as pool:
+        results = pool.map(lambda r: assess_one(r.app_id, r.narrative, r.name), todo)
+        for i, (row, result) in enumerate(zip(todo, results), 1):
+            cache[row.app_id] = result
+            if i % 20 == 0:
+                path.write_text(json.dumps(cache, indent=1), encoding="utf-8")
+                print(f"  {i}/{len(todo)}")
+    path.write_text(json.dumps(cache, indent=1), encoding="utf-8")
+    return cache
 
 
 def rating_pairs(cache: dict, labels: pd.DataFrame) -> pd.DataFrame:
@@ -49,7 +79,7 @@ def per_criterion(pairs: pd.DataFrame) -> pd.DataFrame:
     return table
 
 
-def build_report(cache: dict, labels: pd.DataFrame) -> tuple[str, dict]:
+def build_report(cache: dict, labels: pd.DataFrame, eval_set: str) -> tuple[str, dict]:
     """Return (markdown, summary) for one cache of AI results."""
     summary = evaluate(cache, labels)
     pairs = rating_pairs(cache, labels)
@@ -70,7 +100,7 @@ def build_report(cache: dict, labels: pd.DataFrame) -> tuple[str, dict]:
         f"| Model | {models} |",
         f"| Prompt version | {prompts} |",
         f"| Policy version | {POLICY_VERSION} |",
-        f"| Evaluation set | {LABELS_PATH.name} (synthetic templates), {summary['n']} applicants, "
+        f"| Evaluation set | {eval_set}, {summary['n']} applicants, "
         f"{len(pairs)} ratings |",
         f"| Release gate (>= {EVAL_MIN_ACCURACY:.0%} overall) | {'PASS' if passed else 'FAIL'} "
         f"({summary['overall']:.1%}) |", "",
@@ -89,30 +119,41 @@ def build_report(cache: dict, labels: pd.DataFrame) -> tuple[str, dict]:
         lines.append(md_table(shown.rename(columns={"truth": "answer key"})))
     else:
         lines.append("None.")
+    strong_per_criterion = (pairs["truth"] == "strong").sum() / len(CRITERIA)
     lines += ["", "## Notes",
               "- Labels come from synthetic templates; real statements will be harder, so treat this as an "
               "upper bound.",
-              "- A report on mock results only tests this evaluation code: the mock is built from these labels."]
+              f"- Small set: about {strong_per_criterion:.0f} 'strong' cases per criterion, so precision and "
+              "recall on 'strong' are rough. A production evaluation set should be larger and officer-rated."]
     return "\n".join(lines) + "\n", {"model": models, "prompt": prompts, "passed": passed, **summary}
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--source", choices=["mock", "live"], default="mock" if use_mock() else "live",
-                        help="which cached results to evaluate (default: the current mode)")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="use the mock instead of the real LLM (free; the accuracy is meaningless)")
+    parser.add_argument("--csv", default=EVAL_APPLICATIONS_PATH, help="labelled applications to evaluate")
+    parser.add_argument("--labels", default=EVAL_LABELS_PATH, help="answer key for those applications")
     args = parser.parse_args()
 
-    path = MOCK_CACHE_PATH if args.source == "mock" else LIVE_CACHE_PATH
-    if not path.exists():
-        raise SystemExit(f"No results in {path.name}; run ai_assess.py first.")
-    cache = json.loads(path.read_text(encoding="utf-8"))
-    report, s = build_report(cache, pd.read_csv(LABELS_PATH))
+    # this script decides the mode itself, whatever .env says for the app
+    os.environ["USE_MOCK_LLM"] = "1" if args.dry_run else "0"
+    if not args.dry_run and use_mock():
+        raise SystemExit("Real evaluation needs OPENAI_API_KEY in the environment or .env (or use --dry-run).")
 
-    REPORTS_DIR.mkdir(exist_ok=True)
-    out = REPORTS_DIR / f"eval_{s['model']}_{s['prompt']}_{date.today()}.md"
-    out.write_text(report, encoding="utf-8")
+    labels = pd.read_csv(args.labels)
+    path = EVAL_DIR / f"eval_cache_{model_name()}_{PROMPT_VERSION}.json"
+    cache = run_eval(load_applications(args.csv), labels, path)
+    report, s = build_report(cache, labels, f"{Path(args.csv).name} + {Path(args.labels).name}")
     print(f"{s['model']} prompt {s['prompt']}: accuracy {s['overall']:.1%} on {s['n']} applicants, "
           f"{s['failed_quotes']} failed quotes, gate {'PASS' if s['passed'] else 'FAIL'}")
+
+    if args.dry_run:
+        print("dry run: pipeline works; no report written, since mock accuracy says nothing about the model")
+        return
+    REPORTS_DIR.mkdir(exist_ok=True)
+    out = REPORTS_DIR / f"eval_{s['model']}_{s['prompt']}_{Path(args.csv).stem}_{date.today()}.md"
+    out.write_text(report, encoding="utf-8")
     print(f"report: {out}")
 
 

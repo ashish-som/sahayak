@@ -1,12 +1,15 @@
-"""Generate synthetic benefit applications plus the hidden narrative labels used for eval."""
+"""Generate synthetic data: a messy production intake and a separate, clean labelled evaluation set."""
 import random
 
 import pandas as pd
 
-from config import APPLICATIONS_PATH, DATA_DIR, LABELS_PATH, POLICY
+from config import (APPLICATIONS_PATH, DATA_DIR, DEMO_KEY_PATH, EVAL_APPLICATIONS_PATH, EVAL_LABELS_PATH,
+                    POLICY)
 
 SEED = 42
 N = 500
+EVAL_SEED = 7
+EVAL_N = 50
 
 FEMALE_NAMES = ["Lakshmi", "Anitha", "Kavya", "Shobha", "Geetha", "Asha", "Savitha", "Pooja",
                 "Meena", "Rekha", "Fathima", "Mary", "Sunitha", "Roopa"]
@@ -99,7 +102,7 @@ def make_income(rng: random.Random) -> int:
     return int(round(income, -3))
 
 
-def make_applicant(rng: random.Random, i: int) -> tuple[dict, dict]:
+def make_applicant(rng: random.Random, i: int, prefix: str = "APP") -> tuple[dict, dict]:
     gender = rng.choices(["F", "M", "O"], weights=[49, 49, 2])[0]
     first = rng.choice(MALE_NAMES if gender == "M" else FEMALE_NAMES if gender == "F"
                        else FEMALE_NAMES + MALE_NAMES)
@@ -111,7 +114,7 @@ def make_applicant(rng: random.Random, i: int) -> tuple[dict, dict]:
         labels["income_shock"] = "moderate"
 
     row = {
-        "app_id": f"APP-{i:04d}",
+        "app_id": f"{prefix}-{i:04d}",
         "name": f"{first} {rng.choice(LAST_NAMES)}",
         "age": rng.randint(76, 90) if rng.random() < 0.03 else rng.randint(18, 75),
         "gender": gender,
@@ -158,22 +161,24 @@ def add_messy_cases(rng: random.Random, rows: list[dict], labels: list[dict]) ->
     return empty
 
 
-def generate(seed: int = SEED, n: int = N) -> tuple[pd.DataFrame, pd.DataFrame]:
+def generate(seed: int = SEED, n: int = N, messy: bool = True,
+             prefix: str = "APP") -> tuple[pd.DataFrame, pd.DataFrame]:
     """Return (applications, labels) as DataFrames."""
     rng = random.Random(seed)
     rows, labels = [], []
     for i in range(1, n + 1):
-        row, lab = make_applicant(rng, i)
+        row, lab = make_applicant(rng, i, prefix)
         rows.append(row)
         labels.append(lab)
 
-    empty = add_messy_cases(rng, rows, labels)
+    empty = add_messy_cases(rng, rows, labels) if messy else set()
     for i, (row, lab) in enumerate(zip(rows, labels)):
         row["narrative"] = "" if i in empty else build_narrative(rng, lab)
 
-    # the same application submitted twice
-    rows[-1] = dict(rows[-2])
-    labels[-1] = labels[-2]
+    if messy:
+        # the same application submitted twice
+        rows[-1] = dict(rows[-2])
+        labels[-1] = labels[-2]
 
     apps = pd.DataFrame(rows)
     label_df = pd.DataFrame(labels)
@@ -182,10 +187,20 @@ def generate(seed: int = SEED, n: int = N) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def main():
+    # production: messy, like a real intake. Its answer key exists only so mock mode can fake an LLM.
     apps, labels = generate()
     DATA_DIR.mkdir(exist_ok=True)
     apps.to_csv(APPLICATIONS_PATH, index=False)
-    labels.to_csv(LABELS_PATH, index=False)
+    labels.to_csv(DEMO_KEY_PATH, index=False)
+
+    # evaluation: a separate, clean, labelled set with its own seed and ids, never shown in the app
+    eval_apps, eval_labels = generate(seed=EVAL_SEED, n=EVAL_N, messy=False, prefix="EVAL")
+    EVAL_APPLICATIONS_PATH.parent.mkdir(exist_ok=True)
+    eval_apps.to_csv(EVAL_APPLICATIONS_PATH, index=False)
+    eval_labels.to_csv(EVAL_LABELS_PATH, index=False)
+    print(f"evaluation set: {len(eval_apps)} rows, label distribution:")
+    print(eval_labels[CRITERIA].apply(pd.Series.value_counts).fillna(0).astype(int))
+    print("\nproduction set:")
 
     income = apps["household_income_annual"]
     invalid = ((apps["age"] < 18) | (income < 0) | (apps["declared_dependents"] > 15)
