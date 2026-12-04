@@ -4,4 +4,5 @@ __pycache__/
 .venv/
 .streamlit/secrets.toml
 PLAN.md
+INTERVIEW.md
 logs/
