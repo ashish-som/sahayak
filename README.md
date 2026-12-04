@@ -1,5 +1,9 @@
 # Sahayak – AI-assisted benefit prioritisation
 
+[![tests](https://github.com/ashish-som/sahayak/actions/workflows/tests.yml/badge.svg)](https://github.com/ashish-som/sahayak/actions/workflows/tests.yml)
+
+**Live demo: [sahayak-prioritisation.streamlit.app](https://sahayak-prioritisation.streamlit.app/)** (read-only: it shows the saved gpt-4o-mini results and makes no API calls)
+
 A welfare agency gets about 500 applications per cycle and can fund 50. Sahayak is a prototype that helps an officer get from 500 to 50 in a way that is fast, explainable and auditable.
 
 The core idea: **rules decide, the AI reads, the officer chooses.**
@@ -149,3 +153,7 @@ The remaining failed quote is the model dropping words from the middle of a sent
 - **Real evaluation data:** a sample of real statements, in the languages applicants actually use, rated independently by experienced officers. Split it into dev and held-out test sets, and gate every prompt or model change on it.
 - **Monitoring and periodic fairness review:** track rejection rates, failed quotes and rating drift each cycle, with outcome checks per group.
 - **RAG over the policy manual,** so officers can ask questions about the rules and get answers with references.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
