@@ -6,11 +6,9 @@ import pytest
 
 import ai_assess
 import mock_llm
-from config import AI_MAX, LABELS_PATH, LIVE_CACHE_PATH, POLICY
+from config import AI_MAX, EVAL_MIN_ACCURACY as MIN_ACCURACY, LABELS_PATH, LIVE_CACHE_PATH, POLICY
 from data_gen import generate
 from scoring import score_applications
-
-MIN_ACCURACY = 0.85
 
 
 @pytest.fixture(scope="module")

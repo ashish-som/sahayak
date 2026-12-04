@@ -17,9 +17,12 @@ POLICY = {
     "ai_points": {"none": 0, "moderate": 2.5, "strong": 5},
     "shortlist_size": 100,
     "final_size": 50,
+    "reason_required_top": 10,  # skipping anyone ranked this high needs a written reason
     "close_call_band": 3.0,
 }
 STRUCTURED_MAX = 80
+# fairness audit: flag a group whose share moves more than this many percentage points from the eligible pool
+FAIRNESS_GAP = 10
 # the narrative can move someone by at most 20 of 100 points; the rules carry the rest
 AI_MAX = 20
 
@@ -29,6 +32,9 @@ LLM_TEMPERATURE = 0
 LLM_TIMEOUT = 30       
 LLM_MAX_RETRIES = 2    
 BATCH_WORKERS = 5
+
+# Offline evaluation: a prompt or model change must reach this accuracy on the labelled set before release
+EVAL_MIN_ACCURACY = 0.85
 
 # Mock mode noise, so eval and quote verification have something to show without an API key
 MOCK_SHIFT_RATE = 0.08
@@ -61,6 +67,7 @@ MOCK_CACHE_PATH = DATA_DIR / "ai_cache_mock.json"
 LIVE_CACHE_PATH = DATA_DIR / "ai_cache_live.json"
 LLM_LOG_PATH = DATA_DIR / "llm_log.jsonl"
 AUDIT_LOG_PATH = DATA_DIR / "audit_log.csv"
+REPORTS_DIR = Path(__file__).parent / "reports"
 
 # catch config typos at startup instead of as quietly wrong rankings
 assert sum(POLICY["weights"].values()) == STRUCTURED_MAX, "structured weights must add up to 80"
