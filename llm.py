@@ -1,23 +1,17 @@
-"""The only module that talks to the LLM provider, plus the mock used when there is no API key."""
+"""The only module that talks to the LLM provider. Switching provider means changing this file."""
 import json
 import os
-import random
-import re
 import threading
 import time
 from datetime import datetime
-from functools import lru_cache
 from typing import TypeVar
 
-import pandas as pd
 from openai import OpenAI, OpenAIError
 from pydantic import BaseModel, ValidationError
 
 import config
-from data_gen import SENTENCES
 
 Schema = TypeVar("Schema", bound=BaseModel)
-LEVELS = ["none", "moderate", "strong"]
 LOG_LOCK = threading.Lock()
 
 
@@ -69,39 +63,3 @@ def call_llm(app_id: str, narrative: str, schema: type[Schema]) -> Schema:
             error = str(e)[:300]
     log_call(app_id, 2, start, usage, "AI_UNAVAILABLE", error)
     raise RuntimeError(error)
-
-
-@lru_cache
-def load_labels() -> dict:
-    if not config.LABELS_PATH.exists():
-        return {}
-    return pd.read_csv(config.LABELS_PATH).set_index("app_id").to_dict("index")
-
-
-def find_sentence(criterion: str, narrative: str) -> str:
-    for level in ("strong", "moderate"):
-        for s in SENTENCES[criterion][level]:
-            if s in narrative:
-                return s
-    return ""
-
-
-def mock_response(app_id: str, narrative: str) -> dict:
-    """Fake LLM answer built from labels.csv, with some noise so eval and validation have work to do."""
-    rng = random.Random(app_id)  # same app_id, same mock answer every run
-    truth = load_labels().get(app_id, {c: "none" for c in SENTENCES})
-    sentences = re.split(r"(?<=[.!?])\s+", narrative)
-    out = {}
-    for c in SENTENCES:
-        rating = truth[c]
-        evidence = find_sentence(c, narrative) if rating != "none" else ""
-        if rng.random() < config.MOCK_SHIFT_RATE:
-            i = LEVELS.index(rating)
-            rating = LEVELS[i + 1] if i == 0 else LEVELS[i - 1] if i == 2 else rng.choice(["none", "strong"])
-            if rating != "none" and not evidence:
-                evidence = rng.choice(sentences)  # over-rating with a real but wrong quote
-        if evidence and rating != "none" and rng.random() < config.MOCK_FAKE_QUOTE_RATE:
-            evidence = "My family has no other source of income at all."  # not in any narrative
-        out[c] = {"rating": rating, "evidence": evidence if rating != "none" else "",
-                  "reason": "mock rating from labels.csv"}
-    return out

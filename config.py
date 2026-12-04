@@ -56,7 +56,9 @@ USER_TEMPLATE = "Applicant statement:\n{narrative}"
 DATA_DIR = Path(__file__).parent / "data"
 APPLICATIONS_PATH = DATA_DIR / "applications.csv"
 LABELS_PATH = DATA_DIR / "labels.csv"
-CACHE_PATH = DATA_DIR / "ai_cache.json"
+# separate caches so a mock run can never overwrite real model output
+MOCK_CACHE_PATH = DATA_DIR / "ai_cache_mock.json"
+LIVE_CACHE_PATH = DATA_DIR / "ai_cache_live.json"
 LLM_LOG_PATH = DATA_DIR / "llm_log.jsonl"
 AUDIT_LOG_PATH = DATA_DIR / "audit_log.csv"
 

@@ -33,6 +33,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "000379c78f"
@@ -73,6 +74,7 @@
    "UNVERIFIED_EVIDENCE:caregiving_load"
   ],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "801c871e94"
@@ -113,6 +115,7 @@
    "UNVERIFIED_EVIDENCE:caregiving_load"
   ],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "6834b532dd"
@@ -151,6 +154,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "e273d3dbc2"
@@ -189,6 +193,7 @@
   },
   "flags": [],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "280b3a27b0"
@@ -227,6 +232,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "d72eca8c59"
@@ -265,6 +271,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "16a8334a45"
@@ -303,6 +310,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "8e7c3763d5"
@@ -341,6 +349,7 @@
   },
   "flags": [],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "c26b7c06a3"
@@ -379,6 +388,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "466109a849"
@@ -417,6 +427,7 @@
   },
   "flags": [],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "9b8f7793f6"
@@ -455,6 +466,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "8737715605"
@@ -493,6 +505,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "2e1ef4125a"
@@ -531,6 +544,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "0e3c0d9e22"
@@ -569,6 +583,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "834dd2bffd"
@@ -609,6 +624,7 @@
    "UNVERIFIED_EVIDENCE:housing_insecurity"
   ],
   "ai_score": 0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "422bfbf2ec"
@@ -647,6 +663,7 @@
   },
   "flags": [],
   "ai_score": 15,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "b55d8436f4"
@@ -685,6 +702,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "487b0e220e"
@@ -723,6 +741,7 @@
   },
   "flags": [],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "dc31a64451"
@@ -761,6 +780,7 @@
   },
   "flags": [],
   "ai_score": 0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "8235ba2332"
@@ -799,6 +819,7 @@
   },
   "flags": [],
   "ai_score": 0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "8235ba2332"
@@ -837,6 +858,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "06223c280d"
@@ -875,6 +897,7 @@
   },
   "flags": [],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "312ea7b115"
@@ -913,6 +936,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "f540c855fc"
@@ -951,6 +975,7 @@
   },
   "flags": [],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "3a35f2e058"
@@ -989,6 +1014,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "6392b192f3"
@@ -1027,6 +1053,7 @@
   },
   "flags": [],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "f592ee94d6"
@@ -1065,6 +1092,7 @@
   },
   "flags": [],
   "ai_score": 17.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "c634b9208d"
@@ -1103,6 +1131,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "a1f91985f6"
@@ -1141,6 +1170,7 @@
   },
   "flags": [],
   "ai_score": 0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "275e45b956"
@@ -1181,6 +1211,7 @@
    "UNVERIFIED_EVIDENCE:medical_burden"
   ],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "a3e9f091a8"
@@ -1219,6 +1250,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "4d5edf99d9"
@@ -1257,6 +1289,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "20e92deee1"
@@ -1295,6 +1328,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "a4c2acf94f"
@@ -1335,6 +1369,7 @@
    "UNVERIFIED_EVIDENCE:medical_burden"
   ],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "34f95ea0e8"
@@ -1373,6 +1408,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "ee44d9e881"
@@ -1411,6 +1447,7 @@
   },
   "flags": [],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "db51a8ce7f"
@@ -1449,6 +1486,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "7df80b3955"
@@ -1487,6 +1525,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "f0685f00aa"
@@ -1525,6 +1564,7 @@
   },
   "flags": [],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "8ffbbb82a7"
@@ -1563,6 +1603,7 @@
   },
   "flags": [],
   "ai_score": 15,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "d648286b17"
@@ -1601,6 +1642,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "5ed03fe245"
@@ -1639,6 +1681,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "c5525ac84e"
@@ -1677,6 +1720,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "fb2afb1539"
@@ -1715,6 +1759,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "01a30c6954"
@@ -1753,6 +1798,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "68d18361aa"
@@ -1793,6 +1839,7 @@
    "UNVERIFIED_EVIDENCE:housing_insecurity"
   ],
   "ai_score": 0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "780441ac63"
@@ -1831,6 +1878,7 @@
   },
   "flags": [],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "31da5d4ed4"
@@ -1871,6 +1919,7 @@
    "UNVERIFIED_EVIDENCE:housing_insecurity"
   ],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "b09f23358d"
@@ -1909,6 +1958,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "b8df3e83fc"
@@ -1947,6 +1997,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "68e7015f72"
@@ -1985,6 +2036,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "122fe9b0fb"
@@ -2023,6 +2075,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "a88766e667"
@@ -2061,6 +2114,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "ec2b842ce9"
@@ -2099,6 +2153,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "6392b192f3"
@@ -2137,6 +2192,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "7f720a5c62"
@@ -2175,6 +2231,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "35c14c8eec"
@@ -2213,6 +2270,7 @@
   },
   "flags": [],
   "ai_score": 15.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "1cd6f4e1b0"
@@ -2251,6 +2309,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "4a88942357"
@@ -2289,6 +2348,7 @@
   },
   "flags": [],
   "ai_score": 17.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "9a54b861e1"
@@ -2327,6 +2387,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "3a81f65e5c"
@@ -2365,6 +2426,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "1889ff7e01"
@@ -2403,6 +2465,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "9b809da2cc"
@@ -2441,6 +2504,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "9a707a57b8"
@@ -2481,6 +2545,7 @@
    "UNVERIFIED_EVIDENCE:housing_insecurity"
   ],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "82abd63920"
@@ -2519,6 +2584,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "a9e52906eb"
@@ -2557,6 +2623,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "fc9d1a43f7"
@@ -2595,6 +2662,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "dd5e3775c3"
@@ -2633,6 +2701,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "a168a3586f"
@@ -2671,6 +2740,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "0669693f07"
@@ -2709,6 +2779,7 @@
   },
   "flags": [],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "708a20e52d"
@@ -2747,6 +2818,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "8af3a44600"
@@ -2785,6 +2857,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "4d2a7a434e"
@@ -2823,6 +2896,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "2cd9d5f750"
@@ -2861,6 +2935,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "c78349df82"
@@ -2899,6 +2974,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "61155c8b47"
@@ -2937,6 +3013,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "ccbd84ef58"
@@ -2975,6 +3052,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "30355b56e7"
@@ -3015,6 +3093,7 @@
    "UNVERIFIED_EVIDENCE:housing_insecurity"
   ],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "9544f67a33"
@@ -3053,6 +3132,7 @@
   },
   "flags": [],
   "ai_score": 15.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "042290e433"
@@ -3091,6 +3171,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "ac7bad5e79"
@@ -3129,6 +3210,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "d20f6ea976"
@@ -3167,6 +3249,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "92e6834457"
@@ -3205,6 +3288,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "c661639d86"
@@ -3243,6 +3327,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "9e8431a000"
@@ -3281,6 +3366,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "bac1941560"
@@ -3319,6 +3405,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "f470290c0a"
@@ -3357,6 +3444,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "58a41e6ade"
@@ -3397,6 +3485,7 @@
    "UNVERIFIED_EVIDENCE:housing_insecurity"
   ],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "3e62e3ae75"
@@ -3435,6 +3524,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "561db57fb7"
@@ -3475,6 +3565,7 @@
    "UNVERIFIED_EVIDENCE:income_shock"
   ],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "72ab134e50"
@@ -3513,6 +3604,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "3660876720"
@@ -3551,6 +3643,7 @@
   },
   "flags": [],
   "ai_score": 0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "ff1245e744"
@@ -3589,6 +3682,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "17f315f27f"
@@ -3627,6 +3721,7 @@
   },
   "flags": [],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "bc3bb90447"
@@ -3665,6 +3760,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "96bac2a408"
@@ -3703,6 +3799,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "7da42ad94a"
@@ -3741,6 +3838,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "43acac0f32"
@@ -3779,6 +3877,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "aab198dc03"
@@ -3817,6 +3916,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "1dca2f526e"
@@ -3855,6 +3955,7 @@
   },
   "flags": [],
   "ai_score": 0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "275e45b956"
@@ -3893,6 +3994,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "084448bf4f"
@@ -3933,6 +4035,7 @@
    "UNVERIFIED_EVIDENCE:caregiving_load"
   ],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "d90f2a84c4"
@@ -3971,6 +4074,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "66ea4bcbb6"
@@ -4011,6 +4115,7 @@
    "UNVERIFIED_EVIDENCE:medical_burden"
   ],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "7370bcb7e1"
@@ -4049,6 +4154,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "0405b0ce4c"
@@ -4087,6 +4193,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "1b082225bd"
@@ -4127,6 +4234,7 @@
    "UNVERIFIED_EVIDENCE:income_shock"
   ],
   "ai_score": 0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "642110c696"
@@ -4165,6 +4273,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "b2fcfa1497"
@@ -4203,6 +4312,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "e5f97c47dc"
@@ -4241,6 +4351,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "0b5737667d"
@@ -4279,6 +4390,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "010d4b43dd"
@@ -4317,6 +4429,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "5886d5ba76"
@@ -4355,6 +4468,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "64efdadeb0"
@@ -4393,6 +4507,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "1fb7c14628"
@@ -4431,6 +4546,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "2a7a0c3b07"
@@ -4469,6 +4585,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "ff1245e744"
@@ -4507,6 +4624,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "c6a04eaf83"
@@ -4545,6 +4663,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "7020e761d0"
@@ -4583,6 +4702,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "2ca1d7636b"
@@ -4621,6 +4741,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "79ccdd21cb"
@@ -4659,6 +4780,7 @@
   },
   "flags": [],
   "ai_score": 15.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "75d2814a2e"
@@ -4697,6 +4819,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "6127191cec"
@@ -4735,6 +4858,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "6746bdc8f8"
@@ -4773,6 +4897,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "34045973c4"
@@ -4811,6 +4936,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "27b52d2978"
@@ -4849,6 +4975,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "c2606ea122"
@@ -4887,6 +5014,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "66061ab5ff"
@@ -4925,6 +5053,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "876e0fcc97"
@@ -4963,6 +5092,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "17388704fa"
@@ -5003,6 +5133,7 @@
    "UNVERIFIED_EVIDENCE:housing_insecurity"
   ],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "6e8ba04ed6"
@@ -5041,6 +5172,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "b015808179"
@@ -5081,6 +5213,7 @@
    "UNVERIFIED_EVIDENCE:caregiving_load"
   ],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "371790fb37"
@@ -5119,6 +5252,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "b2eecfecc1"
@@ -5159,6 +5293,7 @@
    "UNVERIFIED_EVIDENCE:medical_burden"
   ],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "93b9d5d010"
@@ -5197,6 +5332,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "9be94ed395"
@@ -5235,6 +5371,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "11ea2e2b6f"
@@ -5275,6 +5412,7 @@
    "UNVERIFIED_EVIDENCE:income_shock"
   ],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "83c1bec8c7"
@@ -5313,6 +5451,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "b149d6c3a9"
@@ -5351,6 +5490,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "c7f2656148"
@@ -5389,6 +5529,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "6eee70843f"
@@ -5427,6 +5568,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "94f1841d79"
@@ -5467,6 +5609,7 @@
    "UNVERIFIED_EVIDENCE:caregiving_load"
   ],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "db243ccda7"
@@ -5505,6 +5648,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "6c58b7bea3"
@@ -5543,6 +5687,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "ba40ebe0c3"
@@ -5581,6 +5726,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "a74314c46b"
@@ -5619,6 +5765,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "c96cd7d53b"
@@ -5657,6 +5804,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "b1334e7372"
@@ -5695,6 +5843,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "f70bdec1c3"
@@ -5733,6 +5882,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "0791f62680"
@@ -5771,6 +5921,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "ea80973d18"
@@ -5809,6 +5960,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "ff1245e744"
@@ -5847,6 +5999,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "550554ff17"
@@ -5885,6 +6038,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "a687c0389b"
@@ -5923,6 +6077,7 @@
   },
   "flags": [],
   "ai_score": 0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "ecf5cf2d2f"
@@ -5963,6 +6118,7 @@
    "UNVERIFIED_EVIDENCE:caregiving_load"
   ],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "bfd9ca0d59"
@@ -6001,6 +6157,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "296f365027"
@@ -6039,6 +6196,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "16c7996e95"
@@ -6077,6 +6235,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "ce1c719454"
@@ -6115,6 +6274,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "1a464b315f"
@@ -6153,6 +6313,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "4cab661076"
@@ -6191,6 +6352,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "1c72f1933a"
@@ -6229,6 +6391,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "2af091f03d"
@@ -6269,6 +6432,7 @@
    "UNVERIFIED_EVIDENCE:caregiving_load"
   ],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "4ff0390ca9"
@@ -6307,6 +6471,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "17dc75049c"
@@ -6345,6 +6510,7 @@
   },
   "flags": [],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "952ffac6c8"
@@ -6383,6 +6549,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "76a387d7a0"
@@ -6421,6 +6588,7 @@
   },
   "flags": [],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "e81379f081"
@@ -6459,6 +6627,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "d41bc6c9f9"
@@ -6497,6 +6666,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "71ac0072f9"
@@ -6535,6 +6705,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "111d337a7c"
@@ -6573,6 +6744,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "5efa84f2d0"
@@ -6611,6 +6783,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "3094e03e3d"
@@ -6649,6 +6822,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "36c26e8332"
@@ -6687,6 +6861,7 @@
   },
   "flags": [],
   "ai_score": 17.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "f44fd4af75"
@@ -6725,6 +6900,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "a3bb0dfbc2"
@@ -6763,6 +6939,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "a18295f656"
@@ -6801,6 +6978,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "d4f65bad61"
@@ -6839,6 +7017,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "bd3ee2b8fd"
@@ -6877,6 +7056,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "770b74c439"
@@ -6915,6 +7095,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "ea4dca841f"
@@ -6953,6 +7134,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "aa9b644b9d"
@@ -6991,6 +7173,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "5bac30a9b0"
@@ -7029,6 +7212,7 @@
   },
   "flags": [],
   "ai_score": 0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "0f345e0afc"
@@ -7067,6 +7251,7 @@
   },
   "flags": [],
   "ai_score": 17.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "d1b3fa0ef2"
@@ -7105,6 +7290,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "8f58baea9b"
@@ -7143,6 +7329,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "7a54ed5e57"
@@ -7181,6 +7368,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "e29d123241"
@@ -7219,6 +7407,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "1c7e49996b"
@@ -7257,6 +7446,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "e25831d885"
@@ -7295,6 +7485,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "a0d481c650"
@@ -7333,6 +7524,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "9a0bbfef87"
@@ -7371,6 +7563,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "3075e61e76"
@@ -7409,6 +7602,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "ffd20b6d03"
@@ -7447,6 +7641,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "f64e07edac"
@@ -7485,6 +7680,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "6b1ec3153b"
@@ -7523,6 +7719,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "402e31aae1"
@@ -7561,6 +7758,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "b3d81e1c51"
@@ -7599,6 +7797,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "ec16b7e15b"
@@ -7637,6 +7836,7 @@
   },
   "flags": [],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "0484d5969c"
@@ -7675,6 +7875,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "e4be020832"
@@ -7713,6 +7914,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "0c445861db"
@@ -7751,6 +7953,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "b74e7213a8"
@@ -7789,6 +7992,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "bcf0eb1c91"
@@ -7827,6 +8031,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "fabe64feb7"
@@ -7865,6 +8070,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "7f720a5c62"
@@ -7903,6 +8109,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "c5e3086a15"
@@ -7941,6 +8148,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "c0aca31762"
@@ -7979,6 +8187,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "c5488ebb91"
@@ -8017,6 +8226,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "8a1a2daa7a"
@@ -8055,6 +8265,7 @@
   },
   "flags": [],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "288d81b0ff"
@@ -8093,6 +8304,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "59aa567d8d"
@@ -8133,6 +8345,7 @@
    "UNVERIFIED_EVIDENCE:caregiving_load"
   ],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "bcbfbb4b69"
@@ -8171,6 +8384,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "4d2a7a434e"
@@ -8209,6 +8423,7 @@
   },
   "flags": [],
   "ai_score": 0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "275e45b956"
@@ -8247,6 +8462,7 @@
   },
   "flags": [],
   "ai_score": 0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "8235ba2332"
@@ -8285,6 +8501,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "40fb1af802"
@@ -8325,6 +8542,7 @@
    "UNVERIFIED_EVIDENCE:housing_insecurity"
   ],
   "ai_score": 0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "32d5fe98d3"
@@ -8363,6 +8581,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "cbfd7451ef"
@@ -8401,6 +8620,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "e24bea43e7"
@@ -8439,6 +8659,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "8040be72e7"
@@ -8477,6 +8698,7 @@
   },
   "flags": [],
   "ai_score": 0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "c29d1ec7c8"
@@ -8515,6 +8737,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "d73ce6bd96"
@@ -8553,6 +8776,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "bfec539541"
@@ -8591,6 +8815,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "cd8e43c233"
@@ -8629,6 +8854,7 @@
   },
   "flags": [],
   "ai_score": 15.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "d8e68e020e"
@@ -8667,6 +8893,7 @@
   },
   "flags": [],
   "ai_score": 15.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "bb0bad9110"
@@ -8705,6 +8932,7 @@
   },
   "flags": [],
   "ai_score": 0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "275e45b956"
@@ -8743,6 +8971,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "220b90a2f7"
@@ -8781,6 +9010,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "e855164474"
@@ -8819,6 +9049,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "05da374dc4"
@@ -8857,6 +9088,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "50260e6874"
@@ -8895,6 +9127,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "3b13f4bd62"
@@ -8933,6 +9166,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "d4461306fb"
@@ -8971,6 +9205,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "6e8811a3fa"
@@ -9009,6 +9244,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "29b2f41e19"
@@ -9047,6 +9283,7 @@
   },
   "flags": [],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "bfb8afccb9"
@@ -9085,6 +9322,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "3e552d74d1"
@@ -9123,6 +9361,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "308a7b823d"
@@ -9163,6 +9402,7 @@
    "UNVERIFIED_EVIDENCE:medical_burden"
   ],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "84e4e97cbb"
@@ -9201,6 +9441,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "f72f457d75"
@@ -9239,6 +9480,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "5397190383"
@@ -9277,6 +9519,7 @@
   },
   "flags": [],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "45663bf9c2"
@@ -9315,6 +9558,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "43f88b9bcd"
@@ -9353,6 +9597,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "1d67e23313"
@@ -9391,6 +9636,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "b700299652"
@@ -9429,6 +9675,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "8228a8a1e8"
@@ -9467,6 +9714,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "cc98d630c2"
@@ -9505,6 +9753,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "73511ef7e0"
@@ -9543,6 +9792,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "04957935d2"
@@ -9581,6 +9831,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "5081de46e7"
@@ -9619,6 +9870,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "b38582faee"
@@ -9657,6 +9909,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "da23f662b9"
@@ -9695,6 +9948,7 @@
   },
   "flags": [],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "9d6c3d6745"
@@ -9735,6 +9989,7 @@
    "UNVERIFIED_EVIDENCE:income_shock"
   ],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "cc741313fa"
@@ -9773,6 +10028,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "02ac6fd682"
@@ -9811,6 +10067,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "f8b16d8e0f"
@@ -9849,6 +10106,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "e67f193678"
@@ -9887,6 +10145,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "5ba6e8e371"
@@ -9927,6 +10186,7 @@
    "UNVERIFIED_EVIDENCE:income_shock"
   ],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "2300a5593e"
@@ -9965,6 +10225,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "9ef12a5af0"
@@ -10003,6 +10264,7 @@
   },
   "flags": [],
   "ai_score": 17.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "31cc5b688d"
@@ -10041,6 +10303,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "f7b07c60a4"
@@ -10079,6 +10342,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "13e96a2cd4"
@@ -10117,6 +10381,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "ae1c86d6b4"
@@ -10155,6 +10420,7 @@
   },
   "flags": [],
   "ai_score": 0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "f5679436fb"
@@ -10193,6 +10459,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "20c71f8360"
@@ -10231,6 +10498,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "26c104f2a1"
@@ -10271,6 +10539,7 @@
    "UNVERIFIED_EVIDENCE:caregiving_load"
   ],
   "ai_score": 0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "d3bccc3c83"
@@ -10309,6 +10578,7 @@
   },
   "flags": [],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "938763853e"
@@ -10347,6 +10617,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "979bc5d1f4"
@@ -10385,6 +10656,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "adf6047552"
@@ -10423,6 +10695,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "c394ecaecb"
@@ -10463,6 +10736,7 @@
    "UNVERIFIED_EVIDENCE:housing_insecurity"
   ],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "cb83b41115"
@@ -10501,6 +10775,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "59a3fb20d6"
@@ -10539,6 +10814,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "d6a8588ddb"
@@ -10577,6 +10853,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "167741e567"
@@ -10615,6 +10892,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "9c0b6834f6"
@@ -10653,6 +10931,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "92a51415a3"
@@ -10691,6 +10970,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "cdc1367c98"
@@ -10731,6 +11011,7 @@
    "UNVERIFIED_EVIDENCE:medical_burden"
   ],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "74b88cf735"
@@ -10769,6 +11050,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "b1c698aa4d"
@@ -10807,6 +11089,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "f338e7f8a9"
@@ -10845,6 +11128,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "ad7afc9b95"
@@ -10883,6 +11167,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "6e86356f29"
@@ -10921,6 +11206,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "caac5c1107"
@@ -10959,6 +11245,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "4fcaeb65b7"
@@ -10997,6 +11284,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "3535cae40f"
@@ -11035,6 +11323,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "a16524dd4f"
@@ -11075,6 +11364,7 @@
    "UNVERIFIED_EVIDENCE:caregiving_load"
   ],
   "ai_score": 0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "3b71c70aad"
@@ -11113,6 +11403,7 @@
   },
   "flags": [],
   "ai_score": 0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "1cfa8ecf9b"
@@ -11151,6 +11442,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "d3f9d1484c"
@@ -11191,6 +11483,7 @@
    "UNVERIFIED_EVIDENCE:medical_burden"
   ],
   "ai_score": 0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "50c3687af2"
@@ -11231,6 +11524,7 @@
    "UNVERIFIED_EVIDENCE:income_shock"
   ],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "383c405ff6"
@@ -11269,6 +11563,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "451633e162"
@@ -11307,6 +11602,7 @@
   },
   "flags": [],
   "ai_score": 17.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "ba30224f64"
@@ -11345,6 +11641,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "f251621113"
@@ -11383,6 +11680,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "3ecaebdc48"
@@ -11421,6 +11719,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "795879a9e1"
@@ -11459,6 +11758,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "b39107e11a"
@@ -11497,6 +11797,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "0640ee5aa7"
@@ -11535,6 +11836,7 @@
   },
   "flags": [],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "15586527af"
@@ -11573,6 +11875,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "79d3f2a6bd"
@@ -11611,6 +11914,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "7a56a980e9"
@@ -11649,6 +11953,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "333ce36de3"
@@ -11687,6 +11992,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "f5b1c70811"
@@ -11725,6 +12031,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "2ddc7ef5d7"
@@ -11763,6 +12070,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "0568c2be97"
@@ -11801,6 +12109,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "e80d190347"
@@ -11839,6 +12148,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "6117b027f4"
@@ -11877,6 +12187,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "1c8a92c54d"
@@ -11915,6 +12226,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "074949a23a"
@@ -11953,6 +12265,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "d2be4cdfe5"
@@ -11991,6 +12304,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "ecae0fa1dd"
@@ -12029,6 +12343,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "f11579106d"
@@ -12067,6 +12382,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "fd9c82bde2"
@@ -12105,6 +12421,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "c061e5b36b"
@@ -12143,6 +12460,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "e9f3dc3909"
@@ -12181,6 +12499,7 @@
   },
   "flags": [],
   "ai_score": 15,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "0b9a401e4b"
@@ -12219,6 +12538,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "11765ddc65"
@@ -12257,6 +12577,7 @@
   },
   "flags": [],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "e3ab34d6e6"
@@ -12295,6 +12616,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "de99529f1d"
@@ -12333,6 +12655,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "d514de6557"
@@ -12371,6 +12694,7 @@
   },
   "flags": [],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "6daf4a0741"
@@ -12409,6 +12733,7 @@
   },
   "flags": [],
   "ai_score": 15,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "8a7d6814c9"
@@ -12447,6 +12772,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "2834eafae7"
@@ -12485,6 +12811,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "275e45b956"
@@ -12523,6 +12850,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "a30f800afc"
@@ -12561,6 +12889,7 @@
   },
   "flags": [],
   "ai_score": 15.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "2c9e93734a"
@@ -12599,6 +12928,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "4e463bd44d"
@@ -12637,6 +12967,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "0853446940"
@@ -12675,6 +13006,7 @@
   },
   "flags": [],
   "ai_score": 15.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "09c0de6fa8"
@@ -12713,6 +13045,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "9c16715c80"
@@ -12751,6 +13084,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "afd55e6f57"
@@ -12789,6 +13123,7 @@
   },
   "flags": [],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "30e3852a0d"
@@ -12827,6 +13162,7 @@
   },
   "flags": [],
   "ai_score": 17.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "7cc4f2ef41"
@@ -12865,6 +13201,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "30141f28fc"
@@ -12903,6 +13240,7 @@
   },
   "flags": [],
   "ai_score": 15.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "100af6c51d"
@@ -12941,6 +13279,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "3e8b3b9c7c"
@@ -12979,6 +13318,7 @@
   },
   "flags": [],
   "ai_score": 15,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "0ae96ca221"
@@ -13017,6 +13357,7 @@
   },
   "flags": [],
   "ai_score": 17.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "7be9986c7e"
@@ -13055,6 +13396,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "67237c2462"
@@ -13093,6 +13435,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "2d8cd36596"
@@ -13131,6 +13474,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "e59f648c72"
@@ -13169,6 +13513,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "2c7e916235"
@@ -13207,6 +13552,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "96a7a9319b"
@@ -13245,6 +13591,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "aab4a5d622"
@@ -13283,6 +13630,7 @@
   },
   "flags": [],
   "ai_score": 0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "9c92376e94"
@@ -13321,6 +13669,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "ccbd84ef58"
@@ -13359,6 +13708,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "1c0991b36f"
@@ -13397,6 +13747,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "fba2e9c9f0"
@@ -13435,6 +13786,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "256af57152"
@@ -13473,6 +13825,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "97e68e97b4"
@@ -13511,6 +13864,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "151d60059d"
@@ -13549,6 +13903,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "3658a9f8ba"
@@ -13587,6 +13942,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "f3c6fc9734"
@@ -13625,6 +13981,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "daec4cf8af"
@@ -13663,6 +14020,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "b6694e0c25"
@@ -13701,6 +14059,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "1e56c51c8b"
@@ -13739,6 +14098,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "5bb8bae5f1"
@@ -13777,6 +14137,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "038e61ad89"
@@ -13815,6 +14176,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "d082e9b160"
@@ -13853,6 +14215,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "436d745c13"
@@ -13891,6 +14254,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "e19d877638"
@@ -13929,6 +14293,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "c68f6aef21"
@@ -13969,6 +14334,7 @@
    "UNVERIFIED_EVIDENCE:housing_insecurity"
   ],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "b0d8ca4c15"
@@ -14007,6 +14373,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "eb8ac27104"
@@ -14045,6 +14412,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "d2562c4d14"
@@ -14083,6 +14451,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "e0cb57c7d6"
@@ -14123,6 +14492,7 @@
    "UNVERIFIED_EVIDENCE:income_shock"
   ],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "abdd6bb2b5"
@@ -14161,6 +14531,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "48a320232e"
@@ -14199,6 +14570,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "b473c502ae"
@@ -14237,6 +14609,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "d4e527eae0"
@@ -14275,6 +14648,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "16d82e393a"
@@ -14313,6 +14687,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "e381e9b28a"
@@ -14351,6 +14726,7 @@
   },
   "flags": [],
   "ai_score": 12.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "3730214101"
@@ -14389,6 +14765,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "924815a5fa"
@@ -14427,6 +14804,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "996ec33d25"
@@ -14465,6 +14843,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "a5ad577a31"
@@ -14503,6 +14882,7 @@
   },
   "flags": [],
   "ai_score": 5.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "13e24ccbe7"
@@ -14541,6 +14921,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "102fca47fe"
@@ -14579,6 +14960,7 @@
   },
   "flags": [],
   "ai_score": 5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "87e67790d1"
@@ -14617,6 +14999,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "1020786238"
@@ -14655,6 +15038,7 @@
   },
   "flags": [],
   "ai_score": 7.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "b95fb1c1a8"
@@ -14693,6 +15077,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "007d740f50"
@@ -14731,6 +15116,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "36ba45bb94"
@@ -14769,6 +15155,7 @@
   },
   "flags": [],
   "ai_score": 15,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "211fade3e5"
@@ -14807,6 +15194,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "76403e19e6"
@@ -14845,6 +15233,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "2a0b2540f9"
@@ -14883,6 +15272,7 @@
   },
   "flags": [],
   "ai_score": 15,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "ddb510660d"
@@ -14921,6 +15311,7 @@
   },
   "flags": [],
   "ai_score": 2.5,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "d8c3c45e80"
@@ -14959,6 +15350,7 @@
   },
   "flags": [],
   "ai_score": 10,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "8c1b77f611"
@@ -14997,6 +15389,7 @@
   },
   "flags": [],
   "ai_score": 10.0,
+  "masked": 0,
   "prompt_version": "v2",
   "model": "mock",
   "narrative_hash": "8fbbd12845"

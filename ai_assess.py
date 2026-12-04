@@ -10,8 +10,10 @@ from typing import Literal
 import pandas as pd
 from pydantic import BaseModel
 
-from config import AI_MAX, APPLICATIONS_PATH, BATCH_WORKERS, CACHE_PATH, POLICY, PROMPT_VERSION
-from llm import call_llm, mock_response, model_name, use_mock
+from config import (AI_MAX, APPLICATIONS_PATH, BATCH_WORKERS, LIVE_CACHE_PATH, MOCK_CACHE_PATH, POLICY,
+                    PROMPT_VERSION)
+from llm import call_llm, model_name, use_mock
+from mock_llm import mock_response
 from scoring import check_eligibility, load_applications, validate
 
 
@@ -29,6 +31,29 @@ class Assessment(BaseModel):
 
 
 CRITERIA = list(Assessment.model_fields)
+
+# Order matters: 12-digit Aadhaar before 10-digit phone. Amounts like "4000 a month" must survive,
+# they are evidence; these patterns only hit the exact shapes of IDs and phone numbers.
+PII_PATTERNS = [
+    (re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+"), "[EMAIL]"),
+    (re.compile(r"\b[A-Z]{5}\d{4}[A-Z]\b"), "[ID]"),                       # PAN
+    (re.compile(r"(?<!\d)\d{4}[ -]?\d{4}[ -]?\d{4}(?!\d)"), "[ID]"),         # Aadhaar
+    (re.compile(r"(?<!\d)(?:\+91[ -]?)?[6-9]\d{4}[ -]?\d{5}(?!\d)"), "[PHONE]"),
+]
+
+
+def mask_pii(text: str, name: str = "") -> tuple[str, int]:
+    """Mask the applicant's name, phone numbers, IDs and emails before text leaves our system."""
+    count = 0
+    for pattern, tag in PII_PATTERNS:
+        text, n = pattern.subn(tag, text)
+        count += n
+    # we know the applicant's own name from the form; other people's names need NER (see README)
+    for part in name.split():
+        if len(part) > 2:
+            text, n = re.subn(rf"\b{re.escape(part)}\b", "[NAME]", text, flags=re.IGNORECASE)
+            count += n
+    return text, count
 
 
 def normalise(text: str) -> str:
@@ -77,17 +102,20 @@ def narrative_hash(narrative: str) -> str:
     return hashlib.md5(narrative.encode()).hexdigest()[:10]
 
 
-def assess_one(app_id: str, narrative: str) -> dict:
-    """Assess one narrative and return the validated result (never raises)."""
+def assess_one(app_id: str, narrative: str, name: str = "") -> dict:
+    """Mask, assess and validate one narrative. Never raises: failures come back as AI_UNAVAILABLE."""
     meta = {"prompt_version": PROMPT_VERSION, "model": model_name(), "narrative_hash": narrative_hash(narrative)}
+    masked, n_masked = mask_pii(narrative, name)
     try:
         if use_mock():
-            a = Assessment.model_validate(mock_response(app_id, narrative))
+            a = Assessment.model_validate(mock_response(app_id, masked))
         else:
-            a = call_llm(app_id, narrative, Assessment)
-    except RuntimeError as e:
-        return {"status": "AI_UNAVAILABLE", "error": str(e), "ai_score": 0, "flags": [], **meta}
-    return {"status": "OK", **score_assessment(a, narrative), **meta}
+            a = call_llm(app_id, masked, Assessment)
+    except Exception as e:  # one bad applicant must not stop the batch; a person reads it instead
+        return {"status": "AI_UNAVAILABLE", "error": f"{type(e).__name__}: {e}"[:300],
+                "ai_score": 0, "flags": [], "masked": n_masked, **meta}
+    # quotes are checked against the same masked text the model saw
+    return {"status": "OK", **score_assessment(a, masked), "masked": n_masked, **meta}
 
 
 def is_fresh(entry: dict | None, narrative: str) -> bool:
@@ -97,14 +125,34 @@ def is_fresh(entry: dict | None, narrative: str) -> bool:
             and entry["narrative_hash"] == narrative_hash(narrative))
 
 
+def cache_path():
+    return MOCK_CACHE_PATH if use_mock() else LIVE_CACHE_PATH
+
+
 def load_cache() -> dict:
-    if CACHE_PATH.exists():
-        return json.loads(CACHE_PATH.read_text(encoding="utf-8"))
+    path = cache_path()
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
     return {}
 
 
 def save_cache(cache: dict):
-    CACHE_PATH.write_text(json.dumps(cache, indent=1), encoding="utf-8")
+    cache_path().write_text(json.dumps(cache, indent=1), encoding="utf-8")
+
+
+def evaluate(cache: dict, labels: pd.DataFrame) -> dict:
+    """Accuracy of cached ratings against the true labels. Labels are used here only, never in scoring."""
+    truth = labels.set_index("app_id")
+    done = [(k, v) for k, v in cache.items() if v["status"] == "OK" and k in truth.index]
+    n = len(done)
+    hits = {c: sum(v["ratings"][c] == truth.at[k, c] for k, v in done) for c in CRITERIA}
+    failed = sum(f.split(":")[0] in ("UNVERIFIED_EVIDENCE", "EMPTY_EVIDENCE") for _, v in done for f in v["flags"])
+    return {
+        "n": n,
+        "per_criterion": {c: hits[c] / n if n else 0.0 for c in CRITERIA},
+        "overall": sum(hits.values()) / (n * len(CRITERIA)) if n else 0.0,
+        "failed_quotes": failed,
+    }
 
 
 def run_batch(df: pd.DataFrame, workers: int = BATCH_WORKERS, limit: int | None = None) -> dict:
@@ -113,10 +161,11 @@ def run_batch(df: pd.DataFrame, workers: int = BATCH_WORKERS, limit: int | None 
     rows = validate(df).to_dict("records")
     todo = [r for r in rows if r["valid"] and check_eligibility(r)[0] and r["narrative"].strip()
             and not is_fresh(cache.get(r["app_id"]), r["narrative"])][:limit]
-    print(f"{len(todo)} to assess ({model_name()}, prompt {PROMPT_VERSION}), {len(cache)} already in cache")
+    print(f"{len(todo)} to assess ({model_name()}, prompt {PROMPT_VERSION}), {len(cache)} already in "
+          f"{cache_path().name}")
 
     with ThreadPoolExecutor(workers) as pool:
-        results = pool.map(lambda r: assess_one(r["app_id"], r["narrative"]), todo)
+        results = pool.map(lambda r: assess_one(r["app_id"], r["narrative"], r["name"]), todo)
         for i, (row, result) in enumerate(zip(todo, results), 1):
             cache[row["app_id"]] = result
             if i % 20 == 0:
@@ -133,10 +182,10 @@ def main():
     args = parser.parse_args()
 
     cache = run_batch(load_applications(args.csv), limit=args.limit)
-    ok = [r for r in cache.values() if r["status"] == "OK"]
-    unverified = sum(f.split(":")[0] in ("UNVERIFIED_EVIDENCE", "EMPTY_EVIDENCE") for r in ok for f in r["flags"])
-    print(f"cache: {len(cache)} | ok: {len(ok)} | unavailable: {len(cache) - len(ok)} "
-          f"| quotes failing verification: {unverified}")
+    ok = sum(r["status"] == "OK" for r in cache.values())
+    failed = sum(f.split(":")[0] in ("UNVERIFIED_EVIDENCE", "EMPTY_EVIDENCE")
+                 for r in cache.values() for f in r["flags"])
+    print(f"cache: {len(cache)} | ok: {ok} | unavailable: {len(cache) - ok} | quotes failing verification: {failed}")
 
 
 if __name__ == "__main__":

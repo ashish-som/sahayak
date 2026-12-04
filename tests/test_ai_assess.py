@@ -1,4 +1,5 @@
-from ai_assess import Assessment, Criterion, score_assessment, verify_quote
+import ai_assess
+from ai_assess import Assessment, Criterion, assess_one, mask_pii, score_assessment, verify_quote
 
 NARRATIVE = ("I have lived in this area for many years. My father has a heart condition and we spend "
              "about 4000 a month on his medicines. We are staying with relatives since we could not pay rent.")
@@ -57,3 +58,32 @@ def test_ai_score_never_exceeds_20():
     out = score_assessment(make(income_shock=("strong", q), medical_burden=("strong", q),
                                 caregiving_load=("strong", q), housing_insecurity=("strong", q)), NARRATIVE)
     assert out["ai_score"] <= 20
+
+
+def test_mask_phone_numbers():
+    text, n = mask_pii("Call me on 98450 12345 or +91 9845012345.")
+    assert text == "Call me on [PHONE] or [PHONE]." and n == 2
+
+
+def test_mask_ids_and_email():
+    text, _ = mask_pii("Aadhaar 1234 5678 9012, PAN ABCDE1234F, mail lakshmi.g@example.com")
+    assert text == "Aadhaar [ID], PAN [ID], mail [EMAIL]"
+
+
+def test_mask_applicant_name():
+    text, n = mask_pii("I am Lakshmi Gowda and lakshmi is my name.", "Lakshmi Gowda")
+    assert text == "I am [NAME] [NAME] and [NAME] is my name." and n == 3
+
+
+def test_amounts_are_not_masked():
+    text = "We spend about 4000 a month and still owe the hospital 60000 rupees."
+    assert mask_pii(text) == (text, 0)
+
+
+def test_one_failure_does_not_raise(monkeypatch):
+    def broken(app_id, narrative):
+        raise KeyError("boom")
+    monkeypatch.setattr(ai_assess, "use_mock", lambda: True)
+    monkeypatch.setattr(ai_assess, "mock_response", broken)
+    result = assess_one("APP-0001", NARRATIVE)
+    assert result["status"] == "AI_UNAVAILABLE" and "KeyError" in result["error"]
